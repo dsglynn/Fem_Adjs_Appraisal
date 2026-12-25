@@ -1,0 +1,144 @@
+DIACHRONIC APPRAISAL OF FEMININITY — ANALYSIS 2: HIERARCHICAL CLUSTER ANALYSIS
+=============================================================================
+
+
+# 1. PACKAGES AND DATA IMPORT ---------------------------
+
+# Install when needed, once per R installation:
+# install.packages("pvclust")
+
+library(pvclust)
+
+# Select Feminine_adjectives_Appraisal.txt via the ordinary R file dialog.
+# Retain punctuation and spaces in the original column names.
+df <- read.table(file.choose(),
+                 header = TRUE, sep = "\t",
+                 check.names = FALSE,
+                 fileEncoding = "UTF-8")
+
+nrow(df)                          # Expected: 504.
+names(df)                         # Inspect available annotations.
+
+
+# 2. RECONSTRUCT THE ORIGINAL FOUR-COLUMN MCA/HCA INPUT ----------------------------------------------------
+
+# The HCA clusters FORMAL lexeme-construction patterns by their SEMANTIC profiles.
+# Match the 496 observations in the final, separately verified MCA data.
+valid_cx <- c("ATT_ADJ + NP", "DET + ATT_ADJ + NP",
+              "POSS + ATT_ADJ + NP", "SUBJ + COP + PRED_ADJ")
+
+keep <- df$Cx %in% valid_cx &
+        df$Lex_Cx != "XXXXXX" &
+        df[["Appraisal simplified Coder 1"]] != "Valuation"
+
+sum(keep)                         # Expected: 496.
+
+# Inspect excluded observations; the exclusion rule is reconstructed, not
+# explicitly preserved as code in the original history.
+df[!keep, c("  0_fem_", "Lex_Cx", "Appraisal simplified Coder 1")]
+
+m <- df[keep, ]
+
+# Re-create the published construction and appraisal labels.
+lex_cx <- as.character(m$Lex_Cx)
+lex_cx <- sub("_att", "_Attrib.", lex_cx, fixed = TRUE)
+lex_cx <- sub("_pred", "_Pred.", lex_cx, fixed = TRUE)
+
+appraisal <- as.character(m[["Appraisal simplified Coder 1"]])
+appraisal[appraisal == "Sanction+Reaction"] <- "Sanction"
+
+# The non-evaluative class retains the neutral valence code in this HCA.
+prosody <- as.character(m[["Prosody(1–3)2s coder 1"]])
+valence <- c("Negative", "Neutral", "Positive")[match(prosody, c("1", "2", "3"))]
+
+hca_data <- data.frame(
+  Lexeme.and.Construction = factor(lex_cx),
+  Appraisal = factor(appraisal),
+  Referent.Gender = factor(m[["Ref 1+2 Gender"]]),
+  Evaluative.Valence = factor(valence)
+)
+
+stopifnot(nrow(hca_data) == 496, !anyNA(hca_data))
+
+# Expected: 16 construction categories, 8 Appraisal categories,
+# 4 referent categories, 3 valence categories.
+sapply(hca_data, nlevels)
+
+
+# 3. CONSTRUCT THE SEMANTIC PROFILE COUNT MATRIX ----------------------------------------------
+
+# The historical history used stack.fnc(df), from the languageR workflow.
+# Here we explicitly show the equivalent calculation using base R tables.
+# Each cell counts occurrences of a construction with one semantic category.
+
+tab_app <- table(hca_data$Lexeme.and.Construction, hca_data$Appraisal)
+tab_ref <- table(hca_data$Lexeme.and.Construction, hca_data$Referent.Gender)
+tab_val <- table(hca_data$Lexeme.and.Construction, hca_data$Evaluative.Valence)
+
+# Prefix the category names so categories can be traced to their variables.
+colnames(tab_app) <- paste0("Appraisal.", colnames(tab_app))
+colnames(tab_ref) <- paste0("Referent.Gender.", colnames(tab_ref))
+colnames(tab_val) <- paste0("Evaluative.Valence.", colnames(tab_val))
+
+# Combine the three sets of semantic frequencies; rows are constructions.
+xtab <- cbind(tab_app, tab_ref, tab_val)
+
+dim(xtab)                        # Expected: 16 x 15.
+sum(xtab)                        # Expected: 496 x 3 = 1488.
+
+# Inspect the actual frequencies, as in the original R console output.
+xtab
+
+# One historical check: DET + feminine_Attrib. + NP has 44 tokens;
+# its counts include Appraisal Affect=3, Esteem=13, Reaction=16,
+# referent female=23 and valence Neutral=27.
+xtab["DET + feminine_Attrib. + NP", ]
+
+# pvclust clusters COLUMNS, hence the transpose: 16 constructions become
+# columns and 15 semantic categories become resampled rows.
+xtab.t <- t(xtab)
+
+dim(xtab.t)                      # Expected: 15 x 16.
+
+
+# 4. CHECK THE CLUSTERING LINKAGE WITHOUT BOOTSTRAPPING -----------------------------------------------------
+
+# Both versions use Euclidean distances over the 15-dimensional count profiles.
+d <- dist(xtab, method = "euclidean")
+
+# The originally recorded option "ward" is now called ward.D.
+hc_wardD <- hclust(d, method = "ward.D")
+
+# This is the explicitly described method in the published text.
+hc_wardD2 <- hclust(d, method = "ward.D2")
+
+plot(hc_wardD, main = "Historical ward / Euclidean (ward.D)", cex = 0.65)
+plot(hc_wardD2, main = "Published method: ward.D2 / Euclidean", cex = 0.65)
+
+# Check whether the two versions have the same topology (not guaranteed).
+identical(hc_wardD$merge, hc_wardD2$merge)
+
+
+# 5A. MULTISCALE BOOTSTRAP ----------------------------------------------
+
+# AU/BP values are not guaranteed to match a previous unseeded run exactly.
+set.seed(20261226)
+
+# Equivalent to the historical "ward" option, with modern unambiguous spelling.
+PV_hist <- pvclust(xtab.t,
+                   method.hclust = "ward.D",
+                   method.dist = "euclidean",
+                   nboot = 1000)
+
+# AU = approximately unbiased multiscale-bootstrap p-value;
+# BP = ordinary bootstrap probability. Inspect both for every branch.
+print(PV_hist)
+PV_hist$edges
+
+plot(PV_hist, frame = TRUE, cex = 0.7)
+pvrect(PV_hist, alpha = 0.94, pv = "au")
+
+# Identify the actual borderline AU values (unrounded proportions).
+PV_hist$edges[PV_hist$edges$au >= 0.94 &
+              PV_hist$edges$au < 0.95, , drop = FALSE]
+
