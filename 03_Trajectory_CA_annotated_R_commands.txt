@@ -1,0 +1,196 @@
+# ============================================================================
+# FEMININITY ADJECTIVES — ANALYSIS 3: DIACHRONIC TRAJECTORY CA (FIGURE 3)
+# ============================================================================
+
+
+
+# Packages: install.packages(c("FactoMineR", "ggplot2", "ggrepel", "ggnewscale"))
+
+
+###
+# 1. START: LOAD PACKAGES AND DATA --------------------------------------------
+
+getwd()                             # Verify the current working directory.
+
+library(FactoMineR)                  # Correspondence analysis: CA().
+library(ggplot2)                     # Plotting.
+library(ggrepel)                     # Labels that repel one another.
+library(ggnewscale)                  # Separate point-size scales for CA categories and decades.
+
+df<- read.table(file.choose(), ,
+                 header = TRUE, sep = "\t",
+                 check.names = FALSE,
+                 fileEncoding = "UTF-8")
+
+nrow(df)                            # Expected: 504 observations.
+names(df)                           # Check the imported column names.
+table(df$lexeme)                    # feminine 120; girlish 138; ladylike 125; womanly 121.
+
+table(df[["Appraisal simplified Coder 1"]])  # Inspect appraisal coding.
+table(df[["Prosody(1–3)2s coder 1"]])       # Verify valence coding: 1/2/3.
+
+###
+# 2. SELECT THE ORIGINAL ANALYSIS POPULATION ----------------------------------
+# The historical CA includes ONLY single-category Affect, Esteem and Reaction.
+# Mixed categories, Sanction, Valuation and Non-Evaluative are excluded.
+# This is specific to the trajectory CA (not the ordinal regression filter).
+
+d <- df[df[["Appraisal simplified Coder 1"]] %in%
+          c("Esteem", "Reaction", "Affect"), ]
+
+nrow(d)                            # Expected: 418.
+table(d[["Appraisal simplified Coder 1"]])
+# Expected: Affect 47; Esteem 210; Reaction 161.
+
+table(d$lexeme)                    # feminine 90; girlish 120; ladylike 112; womanly 96.
+
+d$Lexeme <- as.character(d$lexeme)
+
+d$DecadeNum <- as.numeric(sub("^y", "", as.character(d$decade)))
+# Removes the leading 'y' from labels such as 'y1860', yielding 1860.
+
+d$ProsodyNum <- as.numeric(as.character(d[["Prosody(1–3)2s coder 1"]]))
+# Coder 1: 1=Negative, 2=Neutral, 3=Positive; non-evaluatives have been excluded.
+
+stopifnot(nrow(d) == 418, !anyNA(d$DecadeNum),
+          !anyNA(d$ProsodyNum), all(d$ProsodyNum %in% 1:3))
+
+###
+# 3. CONSTRUCT APPRAISAL × VALENCE CATEGORIES ---------------------------------
+# CA treats Valence as NOMINAL for this particular analysis; numeric 1/2/3
+# is used later ONLY for the mean-valence colour of each decade point.
+
+d$Joint <- paste(d[["Appraisal simplified Coder 1"]],
+                 c("Negative", "Neutral", "Positive")[d$ProsodyNum],
+                 sep = " / ")
+
+d$Row <- paste(d$Lexeme, d$DecadeNum, sep = "|")
+
+# Each CA row identifies one observed combination of lexeme and decade.
+
+tab <- table(d$Row, d$Joint)
+
+dim(tab)                           # Expected: 47 rows × 9 appraisal–valence columns.
+sum(tab)                           # Expected: 418.
+
+tab[1:5, ]                        # Inspect observed frequencies (not proportions).
+
+
+###
+# 4. FIT CORRESPONDENCE ANALYSIS ----------------------------------------------
+# One shared CA space is fitted to all lexeme–decade profiles. The trajectories
+# are paths through this common space; they are NOT four independently fitted CAs.
+
+ca <- CA(tab, graph = FALSE)
+
+ca$eig[1:5, ]                     # Inspect eigenvalues and explained inertia.
+# Expected approximate eigenvalues: Dim 1 = 0.354387; Dim 2 = 0.253832.
+# Expected shares of total inertia: Dim 1 = 27.46%; Dim 2 = 19.67%.
+
+###
+# 5. EXTRACT APPRAISAL CATEGORY COORDINATES -----------------------------------
+
+cats <- data.frame(
+  Category = rownames(ca$col$coord),
+  X = ca$col$coord[, 1],
+  Y = ca$col$coord[, 2],
+  Contribution = rowSums(ca$col$contrib[, 1:2, drop = FALSE])
+)
+# The category-point size is the SUM of its contributions to Dimensions 1 and 2.
+
+cats                               # Expected: nine rows; inspect coordinates.
+
+###
+# 6. EXTRACT DECADE CENTROIDS AND ASSOCIATED INFORMATION -----------------------
+
+cent <- data.frame(
+  Row = rownames(ca$row$coord),
+  X = ca$row$coord[, 1],
+  Y = ca$row$coord[, 2]
+)
+# These are the CA row principal coordinates of the lexeme–decade profiles.
+
+info <- unique(d[, c("Row", "Lexeme", "DecadeNum")])
+
+cent <- merge(cent, info, by = "Row")
+
+means <- aggregate(ProsodyNum ~ Row, data = d, FUN = mean)
+# Mean ordinal valence (1–3) is used for plot colour, NOT to fit the CA.
+
+counts <- aggregate(ProsodyNum ~ Row, data = d, FUN = length)
+
+names(counts)[2] <- "N"
+
+cent <- merge(cent, means, by = "Row")
+
+cent <- merge(cent, counts, by = "Row")
+
+cent <- cent[order(cent$Lexeme, cent$DecadeNum), ]
+# Chronological sorting is essential: geom_path() joins points in row order.
+
+nrow(cent)                         # Expected: 47 observed lexeme–decade combinations.
+
+table(cent$Lexeme)                 # Expected: feminine 12, girlish 12, ladylike 11, womanly 12.
+
+sum(cent$N)                        # Expected: 418.
+
+head(cent)                         # Inspect coordinates, decade, mean valence and count.
+
+###
+# 7. PREPARE THE ORIGINAL FOUR-PANEL FIGURE -----------------------------------
+
+selected <- c("feminine", "girlish", "ladylike", "womanly")
+
+cent_plot <- subset(cent, Lexeme %in% selected)
+
+cats_plot <- merge(cats, data.frame(Lexeme = selected))
+# Replicate the SAME nine appraisal × valence categories in each facet.
+
+###
+# 8. PLOT FIGURE 3 ------------------------------------------------------------
+# grey paths; green appraisal/valence categories sized by contribution;
+# decade points sized by N and coloured by mean valence (red -> blue).
+
+fig_ca4_new <- ggplot() +
+  geom_hline(yintercept = 0, colour = "grey85") +
+  geom_vline(xintercept = 0, colour = "grey85") +
+  geom_path(data = cent_plot,
+            aes(X, Y, group = Lexeme),
+            colour = "grey50", linewidth = 0.6) +
+  geom_point(data = cats_plot,
+             aes(X, Y, size = Contribution),
+             colour = "darkgreen") +
+  scale_size_continuous(name = "Category contribution (%)", range = c(2, 7)) +
+  ggnewscale::new_scale("size") +
+  geom_point(data = cent_plot,
+             aes(X, Y, fill = ProsodyNum, size = N),
+             shape = 21, colour = "black") +
+  scale_size_continuous(name = "Observations per decade", range = c(2, 7)) +
+  scale_fill_gradient2(low = "red", mid = "grey90", high = "blue",
+                       midpoint = 2, limits = c(1, 3), breaks = c(1, 2, 3),
+                       labels = c("Negative", "Neutral", "Positive"),
+                       name = "Mean valence") +
+  ggrepel::geom_text_repel(data = cats_plot,
+                           aes(X, Y, label = Category),
+                           colour = "darkgreen", size = 3,
+                           max.overlaps = Inf) +
+  ggrepel::geom_text_repel(data = cent_plot,
+                           aes(X, Y, label = DecadeNum),
+                           colour = "black", size = 3,
+                           max.overlaps = Inf) +
+  facet_wrap(~Lexeme, ncol = 2) +
+  labs(title = "Historical semantic trajectories",
+       subtitle = "Appraisal x Valence - Correspondence Analysis",
+       x = "CA Dimension 1", y = "CA Dimension 2") +
+  theme_minimal()
+
+print(fig_ca4_new)                # Display Figure 3 in the R graphics window.
+
+ggsave("CA_semantic_trajectories_revised.pdf", fig_ca4_new,
+       width = 15, height = 11)
+# Saves the original-revised figure in the current working directory.
+
+
+
+
+

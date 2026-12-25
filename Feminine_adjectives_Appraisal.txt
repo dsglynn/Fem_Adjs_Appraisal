@@ -1,0 +1,505 @@
+  0_fem_	pub year	decade	Pre/postWWII	19th Century Pre/PostWWII	Pre/Post Social Revolution	lexeme	POS	Lex_POS	Lex_Cx	Cx	Ref 1+2 Gender	Appraisal simplified Coder 1	Appraisal simplified Coder 2	Prosody(1–3)N/As coder 1	Prosody(1–3)2s coder 1	Prosody(1–3)withNA coder 2	Prosody(1–3) coder 2
+  1_fem_	y1863	y1860	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	inanimate	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+  2_fem_	y1866	y1860	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	inanimate	Non-Evaluative	Reaction	N/A	2	2	2
+  3_fem_	y1873	y1870	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	male	Esteem	Esteem	3	3	3	3
+  4_fem_	y1878	y1870	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Reaction	Esteem	1	1	1	1
+  5_fem_	y1880	y1880	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	1	1	2	2
+  6_fem_	y1886	y1880	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+  7_fem_	y1900	y1890	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+  8_fem_	y1931	y1930	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+  9_fem_	y1932	y1930	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+ 10_fem_	y1932	y1930	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	male	Esteem	Esteem	2	2	3	3
+ 11_fem_	y1935	y1930	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+ 12_fem_	y1936	y1930	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	3	3	2	2
+ 13_fem_	y1938	y1930	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	male	Reaction	Esteem	1	1	2	2
+ 14_fem_	y1960	y1960	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+ 15_fem_	y1971	y1970	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	male	Reaction	Affect	2	2	2	2
+ 16_fem_	y1971	y1970	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+ 17_fem_	y1975	y1970	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	inanimate	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 18_fem_	y1980	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 19_fem_	y1982	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+ 20_fem_	y1985	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 21_fem_	y1988	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 22_fem_	y2001	y2000	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+ 23_fem_	y2007	y2000	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Affect	Affect	1	1	2	2
+ 24_fem_	y2004	y2000	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 25_fem_	y1864	y1860	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+ 26_fem_	y1867	y1860	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	male	Reaction	Reaction	3	3	3	3
+ 27_fem_	y1877	y1870	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	male	Reaction	Reaction	3	3	3	3
+ 28_fem_	y1976	y1970	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	male	Reaction+Affect	Reaction+Affect	3	3	3	3
+ 29_fem_	y2005	y2000	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+ 30_fem_	y2008	y2000	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+ 31_fem_	y1930	y1930	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+ 32_fem_	y1964	y1960	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+ 33_fem_	y1964	y1960	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	inanimate	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 34_fem_	y1887	y1880	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	2	2	1	1
+ 35_fem_	y1899	y1890	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+ 36_fem_	y1941	y1940	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+ 37_fem_	y1982	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	male	Esteem	Esteem	2	2	2	2
+ 38_fem_	y1986	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+ 39_fem_	y2000	y2000	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	female	Reaction	Non-Evaluative	1	1	N/A	2
+ 40_fem_	y2003	y2000	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	feminine_att + NP	ATT_ADJ + NP	inanimate	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 41_fem_	y1862	y1860	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 42_fem_	y1863	y1860	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Esteem	Affect	2	2	2	2
+ 43_fem_	y1866	y1860	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	unknown	Reaction	Reaction	3	3	3	3
+ 44_fem_	y1872	y1870	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+ 45_fem_	y1877	y1870	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+ 46_fem_	y1879	y1870	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+ 47_fem_	y1882	y1880	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+ 48_fem_	y1920	y1920	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Affect	Affect	2	2	2	2
+ 49_fem_	y1925	y1920	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Reaction	Reaction	3	3	3	3
+ 50_fem_	y1940	y1940	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 51_fem_	y1942	y1940	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Reaction	Non-Evaluative	2	2	N/A	2
+ 52_fem_	y1943	y1940	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+ 53_fem_	y1944	y1940	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	2	2
+ 54_fem_	y1946	y1940	PostWWII	PostWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+ 55_fem_	y1960	y1960	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Non-Evaluative	Esteem	N/A	2	2	2
+ 56_fem_	y1961	y1960	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+ 57_fem_	y1967	y1960	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Reaction	Reaction	2	2	3	3
+ 58_fem_	y1978	y1970	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Reaction	Reaction	3	3	3	3
+ 59_fem_	y1983	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 60_fem_	y1984	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 61_fem_	y1987	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+ 62_fem_	y1989	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 63_fem_	y1992	y1990	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+ 64_fem_	y1995	y1990	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	male	Reaction	Reaction	2	2	2	2
+ 65_fem_	y1997	y1990	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	male	Reaction+Affect	Reaction+Affect	3	3	3	3
+ 66_fem_	y1966	y1960	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+ 67_fem_	y1997	y1990	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 68_fem_	y1865	y1860	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Esteem	Esteem	3	3	3	3
+ 69_fem_	y1881	y1880	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Non-Evaluative	Esteem	N/A	2	2	2
+ 70_fem_	y1934	y1930	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	male	Reaction	Esteem	2	2	2	2
+ 71_fem_	y1998	y1990	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	male	Reaction	Reaction	3	3	3	3
+ 72_fem_	y1860	y1860	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 73_fem_	y1861	y1860	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Sanction	Esteem	2	2	1	1
+ 74_fem_	y1883	y1880	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	2	2
+ 75_fem_	y1889	y1880	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 76_fem_	y1895	y1890	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Esteem	Affect	2	2	2	2
+ 77_fem_	y1921	y1920	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Esteem	Non-Evaluative	2	2	N/A	2
+ 78_fem_	y1922	y1920	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+ 79_fem_	y1944	y1940	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	unknown	Reaction	Non-Evaluative	2	2	N/A	2
+ 80_fem_	y1945	y1940	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	inanimate	Reaction	Reaction	3	3	2	2
+ 81_fem_	y1947	y1940	PostWWII	PostWWII	PreSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+ 82_fem_	y1963	y1960	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	2	2	2	2
+ 83_fem_	y1986	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Reaction	Non-Evaluative	2	2	N/A	2
+ 84_fem_	y1988	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	DET + feminine_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+ 85_fem_	y1867	y1860	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	POSS + feminine_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+ 86_fem_	y1898	y1890	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	POSS + feminine_att + NP	POSS + ATT_ADJ + NP	male	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 87_fem_	y1923	y1920	PreWWII	PreWWII	PreSocRev	feminine	Attributive adj	feminine_att	POSS + feminine_att + NP	POSS + ATT_ADJ + NP	inanimate	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 88_fem_	y1949	y1940	PostWWII	PostWWII	PreSocRev	feminine	Attributive adj	feminine_att	POSS + feminine_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+ 89_fem_	y1965	y1960	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	POSS + feminine_att + NP	POSS + ATT_ADJ + NP	inanimate	Esteem	Esteem	3	3	2	2
+ 90_fem_	y1968	y1960	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	POSS + feminine_att + NP	POSS + ATT_ADJ + NP	male	Esteem	Esteem	1	1	1	1
+ 91_fem_	y1983	y1980	PostWWII	PostWWII	PostSocRev	feminine	Attributive adj	feminine_att	POSS + feminine_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+ 92_fem_	y1869	y1860	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	POSS + feminine_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+ 93_fem_	y1876	y1870	PreWWII	19cent	PreSocRev	feminine	Attributive adj	feminine_att	POSS + feminine_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+ 94_fem_	y1967	y1960	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	feminine_Resultative	Resultative Cx	male	Sanction	Esteem	1	1	1	1
+ 95_fem_	y1989	y1980	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+ 96_fem_	y2002	y2000	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+ 97_fem_	y1950	y1940	PostWWII	PostWWII	PreSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	male	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+ 98_fem_	y1962	y1960	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	male	Esteem	Esteem	1	1	1	1
+ 99_fem_	y1972	y1970	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Affect	Affect	3	3	3	3
+100_fem_	y1945	y1940	PreWWII	PreWWII	PreSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	male	Reaction	Reaction	3	3	3	3
+101_fem_	y1933	y1930	PreWWII	PreWWII	PreSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	male	Reaction	Reaction	2	2	2	2
+102_fem_	y1966	y1960	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+103_fem_	y1973	y1970	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	unknown	Reaction	Esteem	2	2	3	3
+104_fem_	y1994	y1990	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+105_fem_	y1999	y1990	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+106_fem_	y1939	y1930	PreWWII	PreWWII	PreSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+107_fem_	y1937	y1930	PreWWII	PreWWII	PreSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+108_fem_	y1868	y1860	PreWWII	19cent	PreSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	male	Reaction	Reaction	3	3	3	3
+109_fem_	y1920	y1920	PreWWII	PreWWII	PreSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+110_fem_	y1970	y1970	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	inanimate	Valuation	Valuation	2	2	1	1
+111_fem_	y1979	y1970	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	1	1
+112_fem_	y2004	y2000	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+113_fem_	y1921	y1920	PreWWII	PreWWII	PreSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+114_fem_	y1961	y1960	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+115_fem_	y1962	y1960	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+116_fem_	y1974	y1970	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	male	Sanction	Sanction	1	1	1	1
+117_fem_	y1980	y1980	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	unknown	Reaction	Reaction	2	2	2	2
+118_fem_	y1993	y1990	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+119_fem_	y1969	y1960	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	2	2
+120_fem_	y1977	y1970	PostWWII	PostWWII	PostSocRev	feminine	Predicative adj	feminine_pred	SUBJ + COP + feminine_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	2	2
+121_fem_	y1930	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	male	Non-Evaluative	Reaction	N/A	2	2	2
+122_fem_	y1870	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+123_fem_	y1963	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	1	1	2	2
+124_fem_	y1966	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+125_fem_	y1966	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Affect	Affect	1	1	1	1
+126_fem_	y1969	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Reaction	Affect	2	2	3	3
+127_fem_	y1972	y1970	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	inanimate	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+128_fem_	y1988	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	inanimate	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+129_fem_	y1869	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Affect	Affect	2	2	2	2
+130_fem_	y1921	y1920	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Affect	Reaction	3	3	3	3
+131_fem_	y1931	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+132_fem_	y1931	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+133_fem_	y1875	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+134_fem_	y1963	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+135_fem_	y1979	y1970	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+136_fem_	y1962	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+137_fem_	y1977	y1970	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Reaction	Affect	3	3	3	3
+138_fem_	y1877	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+139_fem_	y1883	y1880	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+140_fem_	y1890	y1890	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+141_fem_	y2007	y2000	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Affect	Affect	1	1	1	1
+142_fem_	y1866	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Reaction	Esteem	3	3	2	2
+143_fem_	y1867	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+144_fem_	y1881	y1880	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+145_fem_	y1886	y1880	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Reaction	Esteem	3	3	2	2
+146_fem_	y1964	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	1	1	2	2
+147_fem_	y1968	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	3	3	2	2
+148_fem_	y1970	y1970	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	male	Esteem	Esteem	1	1	1	1
+149_fem_	y1987	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+150_fem_	y2000	y2000	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	girlish_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+151_fem_	y2001	y2000	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction+Affect	Reaction+Affect	2	2	3	3
+152_fem_	y2002	y2000	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	male	Reaction	Reaction	2	2	1	1
+153_fem_	y2003	y2000	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+154_fem_	y1861	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	1	1	1	1
+155_fem_	y1945	y1940	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+156_fem_	y2007	y2000	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+157_fem_	y1876	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+158_fem_	y1878	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+159_fem_	y1873	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	1	1	1	1
+160_fem_	y1921	y1920	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+161_fem_	y1944	y1940	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	2	2	2	2
+162_fem_	y1895	y1890	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction+Affect	2	2	1	1
+163_fem_	y1880	y1880	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	1	1	1	1
+164_fem_	y1892	y1890	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Affect	3	3	2	2
+165_fem_	y1930	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	male	Affect	Affect	3	3	3	3
+166_fem_	y1869	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	inanimate	Reaction	Reaction	3	3	3	3
+167_fem_	y1987	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	2	2	2	2
+168_fem_	y1963	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	male	Non-Evaluative	Esteem	N/A	2	2	2
+169_fem_	y1968	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+170_fem_	y1970	y1970	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	1	1	1	1
+171_fem_	y1988	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	male	Affect	Affect	1	1	1	1
+172_fem_	y1866	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	male	Reaction	Reaction	2	2	2	2
+173_fem_	y1872	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+174_fem_	y1873	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	inanimate	Reaction	Reaction	3	3	3	3
+175_fem_	y1921	y1920	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Esteem	Affect	3	3	3	3
+176_fem_	y1933	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+177_fem_	y1949	y1940	PostWWII	PostWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	unknown	Affect	Affect	1	1	1	1
+178_fem_	y1960	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Affect	3	3	3	3
+179_fem_	y1970	y1970	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Affect	2	2	2	2
+180_fem_	y1971	y1970	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	2	2
+181_fem_	y1981	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	1	1	1	1
+182_fem_	y1982	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+183_fem_	y2004	y2000	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Affect	2	2	3	3
+184_fem_	y2005	y2000	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	unknown	Esteem	Esteem	1	1	1	1
+185_fem_	y1932	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	3	3	3	3
+186_fem_	y1935	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+187_fem_	y1931	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+188_fem_	y1971	y1970	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+189_fem_	y1948	y1940	PostWWII	PostWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+190_fem_	y1863	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	inanimate	Reaction	Non-Evaluative	1	1	N/A	2
+191_fem_	y1879	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	2	2	3	3
+192_fem_	y1884	y1880	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	inanimate	Reaction+Affect	Reaction+Affect	3	3	3	3
+193_fem_	y1887	y1880	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+194_fem_	y1921	y1920	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+195_fem_	y1936	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	male	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+196_fem_	y1946	y1940	PostWWII	PostWWII	PreSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Affect	3	3	3	3
+197_fem_	y1979	y1970	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+198_fem_	y1980	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+199_fem_	y1981	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+200_fem_	y1983	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+201_fem_	y1987	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+202_fem_	y1988	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	DET + girlish_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+203_fem_	y2006	y2000	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+204_fem_	y1960	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	male	Reaction	Reaction	3	3	3	3
+205_fem_	y1964	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Affect	Affect	1	1	2	2
+206_fem_	y1922	y1920	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	2	2	3	3
+207_fem_	y1967	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+208_fem_	y1864	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+209_fem_	y1860	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	male	Reaction+Affect	Reaction+Affect	3	3	3	3
+210_fem_	y1863	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Affect	Affect	2	2	2	2
+211_fem_	y1866	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	male	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+212_fem_	y1866	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+213_fem_	y1868	y1860	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	unknown	Esteem	Esteem	1	1	1	1
+214_fem_	y1871	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Esteem+Reaction	Reaction+Affect	3	3	3	3
+215_fem_	y1873	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+216_fem_	y1874	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	1	1	2	2
+217_fem_	y1880	y1880	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+218_fem_	y1889	y1880	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Affect	3	3	3	3
+219_fem_	y1920	y1920	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	male	Non-Evaluative	Reaction	N/A	2	3	3
+220_fem_	y1934	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Sanction+Reaction	Esteem	1	1	1	1
+221_fem_	y1935	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Non-Evaluative	Affect	N/A	2	2	2
+222_fem_	y1943	y1940	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+223_fem_	y1950	y1940	PostWWII	PostWWII	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+224_fem_	y1931	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+225_fem_	y1960	y1960	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+226_fem_	y1975	y1970	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Reaction+Affect	Reaction+Affect	1	1	1	1
+227_fem_	y1982	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+228_fem_	y1994	y1990	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	male	Esteem	Esteem	1	1	1	1
+229_fem_	y1996	y1990	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	unknown	Esteem	Esteem	3	3	2	2
+230_fem_	y1998	y1990	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	2	2	1	1
+231_fem_	y1874	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+232_fem_	y1879	y1870	PreWWII	19cent	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+233_fem_	y1937	y1930	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	male	Non-Evaluative	Reaction	N/A	2	2	2
+234_fem_	y1940	y1940	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+235_fem_	y1941	y1940	PreWWII	PreWWII	PreSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+236_fem_	y1989	y1980	PostWWII	PostWWII	PostSocRev	girlish	Attributive adj	girlish_att	POSS + girlish_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+237_fem_	y1976	y1970	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Affect	3	3	3	3
+238_fem_	y1980	y1980	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	male	Reaction	Reaction	2	2	1	1
+239_fem_	y1967	y1960	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+240_fem_	y1985	y1980	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+241_fem_	y1923	y1920	PreWWII	PreWWII	PreSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+242_fem_	y1964	y1960	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	2	2	2	2
+243_fem_	y1986	y1980	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	1	1
+244_fem_	y1990	y1990	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	male	Affect	Affect	1	1	1	1
+245_fem_	y1985	y1980	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	inanimate	Reaction	Reaction	1	1	1	1
+246_fem_	y1973	y1970	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	1	1	1	1
+247_fem_	y1995	y1990	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+248_fem_	y1989	y1980	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Affect	Affect	3	3	3	3
+249_fem_	y1967	y1960	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	male	Esteem	Esteem	1	1	1	1
+250_fem_	y1990	y1990	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+251_fem_	y1921	y1920	PreWWII	PreWWII	PreSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+252_fem_	y1960	y1960	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Affect	Affect	1	1	1	1
+253_fem_	y1938	y1930	PreWWII	PreWWII	PreSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+254_fem_	y1939	y1930	PreWWII	PreWWII	PreSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Affect	Affect	3	3	3	3
+255_fem_	y1976	y1970	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+256_fem_	y1986	y1980	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Affect	Affect	2	2	2	2
+257_fem_	y1993	y1990	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+258_fem_	y1994	y1990	PostWWII	PostWWII	PostSocRev	girlish	Predicative adj	girlish_pred	SUBJ + COP + girlish_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	2	2	2	2
+259_fem_	y1875	y1870	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+260_fem_	y1883	y1880	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+261_fem_	y1997	y1990	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	inanimate	Reaction	Reaction	3	3	3	3
+262_fem_	y1920	y1920	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	inanimate	Esteem	Esteem	1	1	1	1
+263_fem_	y1922	y1920	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	inanimate	Reaction	Reaction	3	3	2	2
+264_fem_	y1930	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+265_fem_	y1931	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	1	1	2	2
+266_fem_	y1985	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+267_fem_	y1998	y1990	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+268_fem_	y1874	y1870	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+269_fem_	y1880	y1880	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	male	Non-Evaluative	Esteem	N/A	2	2	2
+270_fem_	y1975	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+271_fem_	y1991	y1990	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Affect	Affect	2	2	2	2
+272_fem_	y1980	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	1	1	2	2
+273_fem_	y2007	y2000	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	1	1	2	2
+274_fem_	y1946	y1940	PostWWII	PostWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Esteem	Reaction	2	2	2	2
+275_fem_	y2007	y2000	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+276_fem_	y1984	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	ladylike_att + NP	ATT_ADJ + NP	male	Reaction	Reaction	2	2	2	2
+277_fem_	y1920	y1920	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	2	2	2	2
+278_fem_	y1930	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+279_fem_	y1949	y1940	PostWWII	PostWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	3	3
+280_fem_	y1960	y1960	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	2	2
+281_fem_	y1969	y1960	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+282_fem_	y1971	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	1	1	1	1
+283_fem_	y1978	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	inanimate	Esteem	Esteem	1	1	1	1
+284_fem_	y1980	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+285_fem_	y1984	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+286_fem_	y1921	y1920	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+287_fem_	y1922	y1920	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+288_fem_	y1932	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+289_fem_	y1940	y1940	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	inanimate	Esteem	Esteem	2	2	2	2
+290_fem_	y1972	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+291_fem_	y1982	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	male	Reaction	Reaction	2	2	2	2
+292_fem_	y1920	y1920	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+293_fem_	y1942	y1940	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	inanimate	Reaction	Reaction	3	3	2	2
+294_fem_	y1944	y1940	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+295_fem_	y1974	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Reaction	Esteem	3	3	3	3
+296_fem_	y1864	y1860	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+297_fem_	y1873	y1870	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+298_fem_	y1864	y1860	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	male	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+299_fem_	y1885	y1880	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Sanction	Esteem	1	1	2	2
+300_fem_	y1961	y1960	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	male	Reaction	Reaction	2	2	2	2
+301_fem_	y2005	y2000	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+302_fem_	y1881	y1880	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+303_fem_	y1882	y1880	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	2	2
+304_fem_	y1923	y1920	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+305_fem_	y1945	y1940	PreWWII	PreWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	2	2	2	2
+306_fem_	y1963	y1960	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	inanimate	Esteem	Esteem	3	3	3	3
+307_fem_	y1966	y1960	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+308_fem_	y1970	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+309_fem_	y1970	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+310_fem_	y1970	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+311_fem_	y1989	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	1	1	1	1
+312_fem_	y1999	y1990	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+313_fem_	y1876	y1870	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+314_fem_	y1991	y1990	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Reaction	Esteem	3	3	3	3
+315_fem_	y1971	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	DET + ladylike_att + NP	DET + ATT_ADJ + NP	female	Reaction	Esteem	2	2	2	2
+316_fem_	y1870	y1870	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	POSS + ladylike_att+ NP	POSS + ATT_ADJ + NP	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+317_fem_	y1964	y1960	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	POSS + ladylike_att+ NP	POSS + ATT_ADJ + NP	male	Esteem	Esteem	2	2	2	2
+318_fem_	y1961	y1960	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	POSS + ladylike_att+ NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	1	1	2	2
+319_fem_	y1878	y1870	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	POSS + ladylike_att+ NP	POSS + ATT_ADJ + NP	unknown	Sanction	Esteem	2	2	3	3
+320_fem_	y1885	y1880	PreWWII	19cent	PreSocRev	ladylike	Attributive adj	ladylike_att	POSS + ladylike_att+ NP	POSS + ATT_ADJ + NP	male	Esteem	Esteem	2	2	2	2
+321_fem_	y1980	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	POSS + ladylike_att+ NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	2	2	1	1
+322_fem_	y1946	y1940	PostWWII	PostWWII	PreSocRev	ladylike	Attributive adj	ladylike_att	POSS + ladylike_att+ NP	POSS + ATT_ADJ + NP	male	Reaction	Reaction	3	3	3	3
+323_fem_	y1993	y1990	PostWWII	PostWWII	PostSocRev	ladylike	Attributive adj	ladylike_att	XXXXXX	SUBJ + COP + PRED_ADJ	inanimate	Esteem	Esteem	2	2	2	2
+324_fem_	y1932	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Adverbial	ladylike_adv	ladylike_adv	Adverbial Cx	female	Esteem	Esteem	3	3	3	3
+325_fem_	y1884	y1880	PreWWII	19cent	PreSocRev	ladylike	Adverbial	ladylike_adv	ladylike_adv	Adverbial Cx	inanimate	Esteem	Esteem	3	3	3	3
+326_fem_	y1975	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Adverbial	ladylike_adv	ladylike_adv	Adverbial Cx	female	Esteem	Esteem	2	2	2	2
+327_fem_	y1882	y1880	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	ladylike Resultative	Resultative Cx	female	Esteem	Esteem	2	2	2	2
+328_fem_	y1936	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	inanimate	Esteem	Esteem	1	1	1	1
+329_fem_	y1863	y1860	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem+Reaction	Esteem+Reaction	2	2	3	3
+330_fem_	y1875	y1870	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+331_fem_	y1970	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	2	2
+332_fem_	y1883	y1880	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	1	1
+333_fem_	y1921	y1920	PreWWII	PreWWII	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	1	1
+334_fem_	y1943	y1940	PreWWII	PreWWII	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	2	2
+335_fem_	y1882	y1880	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+336_fem_	y1960	y1960	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+337_fem_	y2000	y2000	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	1	1
+338_fem_	y1875	y1870	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+339_fem_	y1993	y1990	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	2	2
+340_fem_	y1973	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	2	2
+341_fem_	y1868	y1860	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+342_fem_	y2008	y2000	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Reaction	3	3	3	3
+343_fem_	y1961	y1960	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	2	2
+344_fem_	y1980	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	1	1
+345_fem_	y1932	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	2	2
+346_fem_	y1873	y1870	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+347_fem_	y1883	y1880	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	1	1
+348_fem_	y1998	y1990	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Sanction	Esteem	1	1	1	1
+349_fem_	y1938	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	inanimate	Esteem	Esteem	2	2	1	1
+350_fem_	y1939	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	1	1
+351_fem_	y1993	y1990	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	inanimate	Esteem	Esteem	2	2	2	2
+352_fem_	y1999	y1990	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	inanimate	Esteem	Esteem	2	2	2	2
+353_fem_	y1982	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	inanimate	Esteem	Esteem	2	2	2	2
+354_fem_	y1867	y1860	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	male	Esteem	Esteem	1	1	1	1
+355_fem_	y1871	y1870	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+356_fem_	y1880	y1880	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	1	1
+357_fem_	y1923	y1920	PreWWII	PreWWII	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	1	1
+358_fem_	y1931	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	2	2
+359_fem_	y1935	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	2	2
+360_fem_	y1970	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	inanimate	Esteem	Esteem	2	2	2	2
+361_fem_	y1973	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+362_fem_	y1975	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	2	2
+363_fem_	y1976	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	2	2
+364_fem_	y1986	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	male	Esteem	Esteem	2	2	1	1
+365_fem_	y1996	y1990	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+366_fem_	y2002	y2000	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	1	1
+367_fem_	y2002	y2000	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+368_fem_	y1994	y1990	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	2	2
+369_fem_	y1979	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	2	2
+370_fem_	y2004	y2000	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	2	2
+371_fem_	y1980	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	inanimate	Esteem	Esteem	1	1	1	1
+372_fem_	y1877	y1870	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+373_fem_	y1884	y1880	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+374_fem_	y2006	y2000	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+375_fem_	y1879	y1870	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	2	2
+376_fem_	y1883	y1880	PreWWII	19cent	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	1	1
+377_fem_	y1930	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	2	2
+378_fem_	y1941	y1940	PreWWII	PreWWII	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	1	1
+379_fem_	y1961	y1960	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+380_fem_	y1974	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	2	2	2	2
+381_fem_	y1984	y1980	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+382_fem_	y1939	y1930	PreWWII	PreWWII	PreSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+383_fem_	y1979	y1970	PostWWII	PostWWII	PostSocRev	ladylike	Predicative adj	ladylike_pred	SUBJ + COP + ladylike_pred	SUBJ + COP + PRED_ADJ	inanimate	Esteem	Esteem	1	1	1	1
+384_fem_	y1932	y1930	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	1	1	2	2
+385_fem_	y1969	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+386_fem_	y1975	y1970	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	male	Esteem	Esteem	1	1	1	1
+387_fem_	y1976	y1970	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	2	2	3	3
+388_fem_	y1997	y1990	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+389_fem_	y2004	y2000	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+390_fem_	y2005	y2000	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	male	Affect	Affect	1	1	1	1
+391_fem_	y1872	y1870	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+392_fem_	y1860	y1860	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+393_fem_	y1863	y1860	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+394_fem_	y1879	y1870	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	1	1	1	1
+395_fem_	y1891	y1890	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	inanimate	Reaction	Reaction	3	3	3	3
+396_fem_	y1922	y1920	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	male	Esteem+Affect	Esteem+Affect	3	3	3	3
+397_fem_	y1922	y1920	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem+Affect	Esteem+Affect	3	3	3	3
+398_fem_	y1931	y1930	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	1	1	3	3
+399_fem_	y1935	y1930	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	inanimate	Esteem	Esteem	2	2	2	2
+400_fem_	y1936	y1930	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+401_fem_	y1961	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+402_fem_	y1966	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+403_fem_	y1967	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Non-Evaluative	Esteem	N/A	2	2	2
+404_fem_	y1969	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+405_fem_	y1976	y1970	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	male	Reaction	Reaction	2	2	2	2
+406_fem_	y1982	y1980	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+407_fem_	y1994	y1990	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	inanimate	Sanction	Esteem	1	1	1	1
+408_fem_	y1998	y1990	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	inanimate	Esteem+Affect	Esteem+Affect	1	1	2	2
+409_fem_	y1999	y1990	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	male	Reaction	Reaction	2	2	2	2
+410_fem_	y2001	y2000	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+411_fem_	y2007	y2000	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+412_fem_	y1980	y1980	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	male	Reaction+Affect	Reaction+Affect	3	3	3	3
+413_fem_	y1885	y1880	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	inanimate	Esteem+Affect	Esteem+Affect	3	3	3	3
+414_fem_	y1938	y1930	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+415_fem_	y1982	y1980	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+416_fem_	y1889	y1880	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+417_fem_	y1922	y1920	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+418_fem_	y1948	y1940	PostWWII	PostWWII	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem+Affect	Esteem+Affect	3	3	3	3
+419_fem_	y2001	y2000	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+420_fem_	y1888	y1880	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	male	Esteem	Esteem	3	3	3	3
+421_fem_	y1921	y1920	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem+Affect	Esteem+Affect	3	3	3	3
+422_fem_	y1935	y1930	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+423_fem_	y1886	y1880	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	womanly_att + NP	ATT_ADJ + NP	male	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+424_fem_	y1862	y1860	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	3	3	3	3
+425_fem_	y1899	y1890	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+426_fem_	y1971	y1970	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+427_fem_	y1974	y1970	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+428_fem_	y1974	y1970	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+429_fem_	y1995	y1990	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction	Esteem	2	2	2	2
+430_fem_	y2000	y2000	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction+Affect	Reaction+Affect	3	3	3	3
+431_fem_	y1895	y1890	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+432_fem_	y1864	y1860	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+433_fem_	y1864	y1860	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+434_fem_	y1892	y1890	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+435_fem_	y1894	y1890	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Affect	2	2	2	2
+436_fem_	y1920	y1920	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	1	1	1	1
+437_fem_	y1934	y1930	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	inanimate	Esteem+Affect	Reaction	2	2	2	2
+438_fem_	y1941	y1940	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	2	2	3	3
+439_fem_	y1965	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+440_fem_	y1968	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	1	1	2	2
+441_fem_	y1970	y1970	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	unknown	Reaction	Reaction	2	2	2	2
+442_fem_	y1981	y1980	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+443_fem_	y1983	y1980	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+444_fem_	y1986	y1980	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+445_fem_	y1988	y1980	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction+Affect	Reaction+Affect	3	3	3	3
+446_fem_	y2002	y2000	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Non-Evaluative	Reaction	N/A	2	2	2
+447_fem_	y2003	y2000	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction+Affect	Reaction+Affect	3	3	3	3
+448_fem_	y2008	y2000	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+449_fem_	y1869	y1860	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+450_fem_	y1930	y1930	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+451_fem_	y1860	y1860	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Affect	Affect	3	3	3	3
+452_fem_	y1863	y1860	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	inanimate	Esteem	Esteem	3	3	3	3
+453_fem_	y1960	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+454_fem_	y1937	y1930	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem+Affect	Esteem+Affect	3	3	3	3
+455_fem_	y1973	y1970	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+456_fem_	y1861	y1860	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+457_fem_	y1920	y1920	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+458_fem_	y1942	y1940	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+459_fem_	y1964	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	male	Esteem	Esteem	2	2	3	3
+460_fem_	y1987	y1980	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	DET + womanly_att + NP	DET + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+461_fem_	y1877	y1870	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+462_fem_	y1966	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+463_fem_	y1966	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem+Affect	Esteem+Affect	3	3	3	3
+464_fem_	y1993	y1990	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+465_fem_	y1998	y1990	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	2	2	2	2
+466_fem_	y2009	y2000	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem+Reaction	Esteem+Reaction	3	3	3	3
+467_fem_	y1894	y1890	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+468_fem_	y1895	y1890	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Affect	Affect	2	2	2	2
+469_fem_	y1922	y1920	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Affect	Affect	1	1	1	1
+470_fem_	y1962	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	1	1	2	2
+471_fem_	y1984	y1980	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+472_fem_	y2009	y2000	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Non-Evaluative	Non-Evaluative	N/A	2	N/A	2
+473_fem_	y1922	y1920	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+474_fem_	y1868	y1860	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	inanimate	Esteem	Esteem	3	3	3	3
+475_fem_	y1870	y1870	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	male	Esteem	Esteem	3	3	3	3
+476_fem_	y1880	y1880	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+477_fem_	y1920	y1920	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	3	3	3	3
+478_fem_	y1931	y1930	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Affect	Affect	2	2	2	2
+479_fem_	y1933	y1930	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Reaction	Reaction	3	3	3	3
+480_fem_	y1933	y1930	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	1	1	1	1
+481_fem_	y1943	y1940	PreWWII	PreWWII	PreSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Non-Evaluative	2	2	N/A	2
+482_fem_	y1964	y1960	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Affect	Affect	1	1	1	1
+483_fem_	y1971	y1970	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem	Esteem	2	2	2	2
+484_fem_	y1972	y1970	PostWWII	PostWWII	PostSocRev	womanly	Attributive adj	womanly_att	POSS + womanly_att + NP	POSS + ATT_ADJ + NP	female	Esteem+Affect	Esteem+Affect	3	3	3	3
+485_fem_	y1872	y1870	PreWWII	19cent	PreSocRev	womanly	Attributive adj	womanly_att	XXXXXX	SUBJ + COP + PRED_ADJ	male	Affect	Affect	3	3	3	3
+486_fem_	y1987	y1980	PostWWII	PostWWII	PostSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	male	Reaction	Reaction	3	3	3	3
+487_fem_	y1989	y1980	PostWWII	PostWWII	PostSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+488_fem_	y1878	y1870	PreWWII	19cent	PreSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+489_fem_	y1967	y1960	PostWWII	PostWWII	PostSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+490_fem_	y1922	y1920	PreWWII	PreWWII	PreSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	2	2	2	2
+491_fem_	y1867	y1860	PreWWII	19cent	PreSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+492_fem_	y1967	y1960	PostWWII	PostWWII	PostSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	inanimate	Sanction	Esteem	1	1	2	2
+493_fem_	y1977	y1970	PostWWII	PostWWII	PostSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	2	2	2	2
+494_fem_	y1940	y1940	PreWWII	PreWWII	PreSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+495_fem_	y1933	y1930	PreWWII	PreWWII	PreSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	male	Reaction	Reaction	3	3	3	3
+496_fem_	y1970	y1970	PostWWII	PostWWII	PostSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	2	2
+497_fem_	y1921	y1920	PreWWII	PreWWII	PreSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	male	Sanction	Esteem	1	1	1	1
+498_fem_	y1863	y1860	PreWWII	19cent	PreSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	3	3	3	3
+499_fem_	y1973	y1970	PostWWII	PostWWII	PostSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Esteem+Affect	Esteem+Affect	3	3	3	3
+500_fem_	y1981	y1980	PostWWII	PostWWII	PostSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+501_fem_	y1997	y1990	PostWWII	PostWWII	PostSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Reaction	Reaction	3	3	3	3
+502_fem_	y1960	y1960	PostWWII	PostWWII	PostSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	male	Esteem+Affect	Esteem+Affect	3	3	3	3
+503_fem_	y1993	y1990	PostWWII	PostWWII	PostSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	female	Esteem	Esteem	1	1	1	1
+504_fem_	y1939	y1930	PreWWII	PreWWII	PreSocRev	womanly	Predicative adj	womanly_pred	SUBJ + COP + womanly_pred	SUBJ + COP + PRED_ADJ	male	Reaction	Reaction	2	2	2	2
