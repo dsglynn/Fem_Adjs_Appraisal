@@ -1,0 +1,423 @@
+# ============================================================================
+# FEMININITY ADJECTIVES — ANALYSIS 7: CUMULATIVE ORDINAL LOGISTIC REGRESSION
+# ============================================================================
+
+# ORIGINAL ANALYTICAL DESIGN
+# Outcome: ordered valence 1=Negative, 2=Neutral, 3=Positive.
+# Predictors are fixed effects: YearC, Referent, Lexeme, Appraisal.
+# YearC = (publication year - 1900) / 100, i.e. coefficient per century.
+# M0: additive effects.
+# M1: M0 + YearC:Referent (two additional parameters).
+# M2: M1 + YearC:Appraisal (two additional parameters).
+# MASS::polr fits proportional-odds cumulative logit models by ML.
+# Positive coefficients indicate more positive valence.
+# The models use 450 IDENTICAL observations and reference categories:
+# Referent=female, Lexeme=feminine, Appraisal=Affect.
+#
+# Models used Wald CIs and p-values, LR tests, Nagelkerke and
+# McFadden pseudo-R2, Hmisc ordinal Dxy / C, car adjusted GVIF, and B=300
+# nonparametric bootstrap resamples. 
+#
+# IMPORTANT QUALIFICATIONS
+# 1. C is an in-sample, ordinal rank-discrimination index based on predicted
+#    EXPECTED valence (not the conventional binary ROC AUC).
+# 2. Bootstrap performance was measured ON EACH RESAMPLED DATASET (apparent
+#    performance). These are not test-set scores or optimism corrections.
+# 3. The 450 observations follow the original balanced-lexeme sampling design;
+#    this does not justify population-frequency claims about FEMININITY.
+
+# 1. REQUIRED PACKAGES AND DATA IMPORT ----------------------------------------
+# If needed once: install.packages(c("MASS", "Hmisc", "car"))
+library(MASS)                   # polr(): ordinal cumulative-logit models.
+library(Hmisc)                  # rcorr.cens(): ordinal Somers' Dxy and C.
+library(car)                    # vif(): generalised variance inflation factors.
+
+# Choose the previously supplied TAB-SEPARATED file using the R file picker.
+# check.names=FALSE is ESSENTIAL: it retains punctuation in original headers.
+df <- read.table(file.choose(),
+                 header = TRUE, sep = "\t",
+                 check.names = FALSE,
+                 fileEncoding = "UTF-8")
+
+nrow(df)                      # EXPECTED 504.
+names(df)                     # Verify the original, unaltered field names.
+table(df$lexeme)             # EXPECTED feminine 120, girlish 138,
+                              #          ladylike 125, womanly 121.
+table(df[["Appraisal simplified Coder 1"]], useNA = "ifany")
+table(df[["Ref 1+2 Gender"]], useNA = "ifany")
+
+# 2. RECOVER THE EXACT ORIGINAL 450-OBSERVATION ANALYSIS SAMPLE ---------------
+# Copy the data, leaving the imported source unchanged.
+d <- df
+
+# The original recode allocates each mixed appraisal to the less frequent
+# constituent in that mixed label: Esteem+Affect -> Affect;
+# Reaction+Affect -> Affect; Esteem+Reaction -> Reaction.
+app <- "Appraisal simplified Coder 1"
+d[[app]] <- as.character(d[[app]])
+d[[app]][d[[app]] == "Esteem+Affect"] <- "Affect"
+d[[app]][d[[app]] == "Reaction+Affect"] <- "Affect"
+d[[app]][d[[app]] == "Esteem+Reaction"] <- "Reaction"
+
+table(d[[app]], useNA = "ifany")
+# EXPECTED: Affect 69, Esteem 210, Reaction 180, Non-Evaluative 34,
+#           Sanction 9, Valuation 1, Sanction+Reaction 1.
+# The three retained appraisal categories sum to 459 BEFORE referent filtering.
+
+# Exclude Non-Evaluative, Sanction, Valuation, Sanction+Reaction and
+# unknown-referent observations. No additional substantive recoding.
+d <- d[d[[app]] %in% c("Affect", "Esteem", "Reaction") &
+       d[["Ref 1+2 Gender"]] %in% c("female", "male", "inanimate"), ]
+
+nrow(d)                      # EXPECTED: 450.
+
+# Define the ordered response, centred/scaled year and reference levels.
+d$ProsodyOrd <- ordered(as.character(d[["Prosody(1–3)2s coder 1"]]),
+                        levels = c("1", "2", "3"))
+d$Year <- as.numeric(sub("^y", "", as.character(d[["pub year"]])))
+d$YearC <- (d$Year - 1900) / 100
+
+d$Referent <- factor(d[["Ref 1+2 Gender"]],
+                     levels = c("female", "male", "inanimate"))
+d$Lexeme <- relevel(factor(d$lexeme), ref = "feminine")
+d$Appraisal <- relevel(factor(d[[app]]), ref = "Affect")
+
+# Keep only the variables used in modelling; remove empty factor levels.
+# This reproduces the data passed to the final M0–M2 run in the R history.
+d <- droplevels(na.omit(d[, c("ProsodyOrd", "YearC", "Referent",
+                                "Lexeme", "Appraisal")]))
+
+stopifnot(nrow(d) == 450, !anyNA(d))
+table(d$ProsodyOrd)           # EXPECTED: 1=88, 2=137, 3=225.
+table(d$Referent)             # EXPECTED: female 347, male 66, inanimate 37.
+table(d$Referent, d$Appraisal)
+# EXPECTED:
+#             Affect Esteem Reaction
+# female         52    160      135
+# male           11     28       27
+# inanimate       5     19       13
+
+levels(d$Referent)           # EXPECTED first: female.
+levels(d$Lexeme)             # EXPECTED first: feminine.
+levels(d$Appraisal)          # EXPECTED first: Affect.
+
+# 3. FIT THE ORIGINAL THREE MODELS --------------------------------------------
+# Hess=TRUE retains the Hessian for covariance matrix, SEs and Wald CIs.
+# All coefficients are on a cumulative-logit scale (NOT odds ratios).
+
+m0 <- MASS::polr(ProsodyOrd ~ YearC + Referent + Lexeme + Appraisal,
+                 data = d, Hess = TRUE)
+
+m1 <- MASS::polr(ProsodyOrd ~ YearC * Referent + Lexeme + Appraisal,
+                 data = d, Hess = TRUE)
+
+m2 <- MASS::polr(ProsodyOrd ~ YearC * Referent +
+                   YearC * Appraisal + Lexeme,
+                 data = d, Hess = TRUE)
+
+# Intercept-only model for McFadden/Nagelkerke pseudo-R2 denominators.
+m_null <- MASS::polr(ProsodyOrd ~ 1, data = d, Hess = TRUE)
+
+summary(m0)                  # Inspect estimates and thresholds, and convergence.
+summary(m1)
+summary(m2)
+
+# EXPECTED coefficient checkpoints (rounding to three decimals):
+# M0 YearC -0.940; Referentmale -0.665; AppraisalEsteem -1.268.
+# M1 YearC -0.645; YearC:Referentmale -1.338;
+#    AppraisalEsteem -1.286.
+# M2 YearC -1.132; YearC:Referentmale -1.378;
+#    YearC:AppraisalEsteem +0.396; YearC:AppraisalReaction +0.850.
+
+c(M0 = m0$convergence, M1 = m1$convergence,
+  M2 = m2$convergence)       # EXPECTED: all 0 (optimiser converged).
+
+# 4. COEFFICIENTS, WALD CONFIDENCE INTERVALS AND P-VALUES ---------------------
+# Work through M0 explicitly before doing the same for M1/M2.
+s0 <- coef(summary(m0))      # Includes slopes AND two threshold parameters.
+s0
+
+# We report slopes, not the nuisance cutpoints, in the manuscript table.
+s0 <- s0[names(coef(m0)), , drop = FALSE]
+b0 <- s0[, "Value"]
+se0 <- s0[, "Std. Error"]
+z0 <- b0 / se0
+p0 <- 2 * pnorm(abs(z0), lower.tail = FALSE)  # Two-sided Wald tests.
+ci0_low <- b0 - 1.96 * se0   # Normal-approximation 95% lower bound.
+ci0_high <- b0 + 1.96 * se0 # Normal-approximation 95% upper bound.
+
+round(data.frame(Beta = b0, SE = se0, Z = z0,
+                 CI_low = ci0_low, CI_high = ci0_high, p = p0), 4)
+# EXPECTED M0: YearC beta=-0.940, p=0.000018;
+# Referentmale beta=-0.665, p=0.0107;
+# AppraisalEsteem beta=-1.268, p=0.0000728.
+
+# Small reusable function ONLY after the calculation has been shown above.
+# This retains log-odds coefficients rather than converting to odds ratios.
+coef_table <- function(m) {
+  s <- coef(summary(m))[names(coef(m)), , drop = FALSE]
+  beta <- s[, "Value"]
+  se <- s[, "Std. Error"]
+  data.frame(Term = names(beta),
+             Beta = round(beta, 3),
+             CI_lower = round(beta - 1.96 * se, 3),
+             CI_upper = round(beta + 1.96 * se, 3),
+             p = signif(2 * pnorm(abs(beta / se), lower.tail = FALSE), 3),
+             row.names = NULL)
+}
+
+coef_table(m0)
+coef_table(m1)
+coef_table(m2)
+# EXPECTED M1: YearC CI [-1.126,-0.163], p=.00868;
+# M1 YearC:Referentmale CI [-2.566,-0.110], p=.0327.
+# EXPECTED M2: YearC p=.0572; YearC:Referentmale p=.0279;
+# YearC:AppraisalEsteem p=.548; YearC:AppraisalReaction p=.219.
+
+# 5. GOODNESS OF FIT AND COMPARISON OF NESTED MODELS --------------------------
+logLik(m_null)               # EXPECTED approx -462.50.
+logLik(m0)                   # EXPECTED -414.7523.
+logLik(m1)                   # EXPECTED -411.4547.
+logLik(m2)                   # EXPECTED -410.5910.
+
+AIC(m0, m1, m2)              # EXPECTED 849.50, 846.91, 849.18.
+BIC(m0, m1, m2)              # EXPECTED 890.60, 896.22, 906.71.
+
+# Likelihood-ratio tests check whether the added interaction improves fit.
+anova(m0, m1)                # EXPECTED chi2=6.5953, df=2, p=.03697.
+anova(m1, m2)                # EXPECTED chi2=1.7274, df=2, p=.42160.
+anova(m0, m1, m2)            # Same comparisons in one display.
+
+# McFadden's R2: 1 - logLik(fitted model)/logLik(null model).
+ll0 <- as.numeric(logLik(m_null))
+ll1 <- as.numeric(logLik(m1))
+n <- nrow(d)
+1 - ll1 / ll0                # EXPECTED M1 McFadden R2 = 0.1104.
+
+# Nagelkerke's R2: Cox-Snell R2 scaled to its attainable maximum.
+(1 - exp(2 * (ll0 - ll1) / n)) / (1 - exp(2 * ll0 / n))
+# EXPECTED M1 Nagelkerke R2 = 0.2328.
+
+# Repeat those calculations for the three models (no refitting).
+models <- list(M0 = m0, M1 = m1, M2 = m2)
+ll <- sapply(models, function(m) as.numeric(logLik(m)))
+mcFadden <- 1 - ll / ll0
+nagelkerke <- (1 - exp(2 * (ll0 - ll) / n)) / (1 - exp(2 * ll0 / n))
+round(data.frame(LogLik = ll, AIC = sapply(models, AIC),
+                 BIC = sapply(models, BIC),
+                 McFadden_R2 = mcFadden,
+                 Nagelkerke_R2 = nagelkerke), 4)
+# EXPECTED:
+#                    M0         M1         M2
+# McFadden R2      0.1032     0.1104     0.1122
+# Nagelkerke R2    0.2193     0.2328     0.2363
+
+# 6. IN-SAMPLE ORDINAL DISCRIMINATION: SOMERS' Dxy AND C ----------------------
+# Demonstrate with M0. For a three-level ordered response, the original code
+# uses the model's predicted expected ordinal score as a single ranking measure.
+p_m0 <- predict(m0, type = "probs")  # Each row: P(1), P(2), P(3).
+head(p_m0)                    # Probabilities in each row should sum to 1.
+head(rowSums(p_m0))
+
+score_m0 <- as.vector(p_m0 %*% c(1, 2, 3)) # Expected ordinal score.
+y_m0 <- as.numeric(model.response(model.frame(m0)))
+head(score_m0)
+head(y_m0)
+
+Hmisc::rcorr.cens(score_m0, y_m0)  # Somers' Dxy for ordinal outcome.
+dxy_m0 <- unname(Hmisc::rcorr.cens(score_m0, y_m0)["Dxy"])
+c_m0 <- (dxy_m0 + 1) / 2
+c(Dxy = dxy_m0, C = c_m0)
+# EXPECTED M0 Dxy=.4364002, C=.7182001.
+# This is NOT a binary AUC and was NOT evaluated on held-out data.
+
+# Reuse this exact calculation for M1 and M2.
+c_index <- function(m) {
+  probs <- predict(m, type = "probs")
+  score <- as.vector(probs %*% c(1, 2, 3))
+  y <- as.numeric(model.response(model.frame(m)))
+  dxy <- unname(Hmisc::rcorr.cens(score, y)["Dxy"])
+  c(Dxy = dxy, C = (dxy + 1) / 2)
+}
+
+sapply(models, c_index)
+# EXPECTED: M0 Dxy=.4364 C=.7182; M1 Dxy=.4441 C=.7221;
+#           M2 Dxy=.4420 C=.7210.
+
+# 7. PREDICTOR CONTRIBUTIONS: LIKELIHOOD-RATIO DELETION TESTS -----------------
+# For a multi-level factor, the LR test checks the factor jointly, not only
+# its individual contrasts. In interaction models, remove an effect together
+# with dependent interactions to respect model hierarchy.
+
+# Start with M0: test Year by fitting the model without Year.
+m0_no_year <- MASS::polr(ProsodyOrd ~ Referent + Lexeme + Appraisal,
+                         data = d, Hess = TRUE)
+anova(m0_no_year, m0)       # EXPECTED chi2=19.1438, df=1, p=.0000121.
+
+# Also available directly for M0, since it is additive:
+drop1(m0, test = "Chisq")
+# EXPECTED Year p=.0000121, Referent p=.0381,
+# Lexeme p=.00551, Appraisal p<.001.
+
+# The following helper just fits the specified nested reduced model and
+# calculates the LR test. The arithmetic is shown explicitly here.
+lr_test <- function(full, reduced_formula) {
+  reduced <- MASS::polr(reduced_formula, data = d, Hess = TRUE)
+  chi2 <- deviance(reduced) - deviance(full)
+  df_difference <- attr(logLik(full), "df") -
+                   attr(logLik(reduced), "df")
+  c(Chi_square = chi2, df = df_difference,
+    p = pchisq(chi2, df_difference, lower.tail = FALSE))
+}
+
+# Remaining joint predictor tests for M1.
+lr_test(m1, ProsodyOrd ~ Referent + Lexeme + Appraisal)       # Year + interaction.
+lr_test(m1, ProsodyOrd ~ YearC + Lexeme + Appraisal)          # Referent + interaction.
+lr_test(m1, ProsodyOrd ~ YearC * Referent + Appraisal)        # Lexeme.
+lr_test(m1, ProsodyOrd ~ YearC * Referent + Lexeme)           # Appraisal.
+lr_test(m1, ProsodyOrd ~ YearC + Referent + Lexeme + Appraisal) # Interaction alone.
+# EXPECTED M1 joint tests (chi2, df, p):
+# Year 25.739,3,.0000108; Referent 13.130,4,.01066;
+# Lexeme 11.957,3,.00753; Appraisal 61.383,2,p<.001;
+# Year:Referent 6.595,2,.03697.
+
+# Corresponding joint tests for M2 (including both interaction terms).
+lr_test(m2, ProsodyOrd ~ Referent + Lexeme + Appraisal)         # All Year effects.
+lr_test(m2, ProsodyOrd ~ YearC * Appraisal + Lexeme)            # Referent + interaction.
+lr_test(m2, ProsodyOrd ~ YearC * Referent + YearC * Appraisal)  # Lexeme.
+lr_test(m2, ProsodyOrd ~ YearC * Referent + Lexeme)             # Appraisal + interaction.
+lr_test(m2, ProsodyOrd ~ YearC + Referent + YearC * Appraisal + Lexeme) # Year:Referent.
+lr_test(m2, ProsodyOrd ~ YearC * Referent + Lexeme + Appraisal) # Year:Appraisal.
+# EXPECTED M2: Year 27.467, df5, p=.0000463;
+# Referent 13.088, df4, p=.01086; Lexeme 11.400, df3, p=.00975;
+# Appraisal 63.111, df4, p<.001; Year:Referent p=.03227;
+# Year:Appraisal p=.42160.
+
+# 8. MULTICOLLINEARITY: ADJUSTED GENERALISED VIF ------------------------------
+# car::vif() reports GVIF, Df and GVIF^(1/(2*Df)) for multi-df effects.
+# The last column puts the values on comparable, dimensionality-adjusted scales.
+v0 <- car::vif(m0)
+v0                          # Inspect each term, not just the maximum.
+v1 <- car::vif(m1)
+v1
+v2 <- car::vif(m2)
+v2
+
+max(v0[, "GVIF^(1/(2*Df))"])   # EXPECTED M0: 1.0925.
+max(v1[, "GVIF^(1/(2*Df))"])   # EXPECTED M1: 1.5647.
+max(v2[, "GVIF^(1/(2*Df))"])   # EXPECTED M2: 2.7667.
+
+# These adjusted GVIF values are the ones in Table 7; do not confuse them
+# with the unadjusted GVIF column (e.g. M2 interaction GVIF=17.84).
+
+# 9. NONPARAMETRIC BOOTSTRAP OF THE ORIGINAL PERFORMANCE STATISTICS ----------
+# Original: B=300; set.seed(123); sample OBSERVATIONS with replacement.
+
+
+set.seed(123)
+idx_one <- sample.int(nrow(d), replace = TRUE)
+length(idx_one)             # EXPECTED: 450, with some duplicates.
+length(unique(idx_one))     # Fewer than 450 distinct observations.
+db_one <- d[idx_one, , drop = FALSE]
+null_one <- MASS::polr(ProsodyOrd ~ 1, data = db_one)
+m0_one <- MASS::polr(formula(m0), data = db_one)
+
+# Display one bootstrap C-index and Nagelkerke R2 explicitly.
+p_one <- predict(m0_one, type = "probs")
+y_one <- as.numeric(model.response(model.frame(m0_one)))
+s_one <- as.vector(p_one %*% c(1, 2, 3))
+dxy_one <- unname(Hmisc::rcorr.cens(s_one, y_one)["Dxy"])
+(dxy_one + 1) / 2
+ll0_one <- as.numeric(logLik(null_one))
+ll_one <- as.numeric(logLik(m0_one))
+n_one <- length(y_one)
+(1 - exp(2 * (ll0_one - ll_one) / n_one)) /
+  (1 - exp(2 * ll0_one / n_one))
+
+# Now prepare a short reusable performance function for 300 repetitions.
+
+performance <- function(m, null_model) {
+  probs <- predict(m, type = "probs")
+  score <- as.vector(probs %*% c(1, 2, 3))
+  y <- as.numeric(model.response(model.frame(m)))
+  dxy <- unname(Hmisc::rcorr.cens(score, y)["Dxy"])
+  LL <- as.numeric(logLik(m))
+  LL0 <- as.numeric(logLik(null_model))
+  n <- length(y)
+  c(Nagelkerke_R2 = (1 - exp(2 * (LL0 - LL) / n)) /
+                       (1 - exp(2 * LL0 / n)),
+    Dxy = dxy, C_index = (dxy + 1) / 2)
+}
+
+# Reset the seed: the full bootstrap MUST start with the original first draw,
+# rather than continue from the worked example above.
+set.seed(123)
+B <- 300
+
+# Rows = resamples; columns = models; final dimension = statistics.
+boot <- array(NA_real_, dim = c(B, 3, 3),
+              dimnames = list(NULL, c("M0", "M1", "M2"),
+                              c("Nagelkerke_R2", "Dxy", "C_index")))
+
+# Repeat the original resampling calculation. Any failed fit stays as NA.
+# suppressWarnings() matches the original run; it can conceal convergence
+# warnings, so check the number of successful replications afterward.
+for (b in seq_len(B)) {
+  db <- d[sample.int(nrow(d), replace = TRUE), , drop = FALSE]
+  result <- tryCatch(
+    suppressWarnings({
+      null_b <- MASS::polr(ProsodyOrd ~ 1, data = db)
+      lapply(models, function(m) {
+        mb <- MASS::polr(formula(m), data = db)
+        performance(mb, null_b)[c("Nagelkerke_R2", "Dxy", "C_index")]
+      })
+    }),
+    error = function(e) NULL
+  )
+  if (!is.null(result)) {
+    for (name in names(result)) boot[b, name, ] <- result[[name]]
+  }
+}
+
+# Verify successful resamples for EVERY model/metric.
+apply(boot, c(2, 3), function(x) sum(is.finite(x)))
+
+
+# Compute the bootstrap summaries: arithmetic mean and percentile CI.
+boot_table <- do.call(rbind, lapply(dimnames(boot)[[2]], function(name) {
+  do.call(rbind, lapply(dimnames(boot)[[3]], function(metric) {
+    x <- boot[, name, metric]
+    data.frame(Model = name, Statistic = metric,
+               Successful = sum(is.finite(x)),
+               Mean = mean(x, na.rm = TRUE),
+               Lower = unname(quantile(x, .025, na.rm = TRUE)),
+               Upper = unname(quantile(x, .975, na.rm = TRUE)))
+  }))
+}))
+
+print(boot_table, row.names = FALSE)
+# EXPECTED (round to 3 decimals; B=300, original seed):
+#           Nagelkerke R2 mean [95% percentile limits]   C mean [limits]
+# M0        .236 [.163, .306]                            .726 [.688, .762]
+# M1        .254 [.175, .323]                            .733 [.693, .769]
+# M2        .262 [.190, .337]                            .736 [.700, .772]
+# Expected bootstrap Dxy means: M0 .4514, M1 .4653, M2 .4716.
+# Small differences are possible across R/package versions or optimisers.
+
+# 10. FINAL CHECKPOINTS AND SESSION INFORMATION -------------------------------
+# Display all model discrimination values
+sapply(models, c_index)
+
+# Display pseudo-R2 values without refitting.
+round(data.frame(McFadden_R2 = mcFadden,
+                 Nagelkerke_R2 = nagelkerke), 4)
+
+
+# Optional: save numerical objects and session information to your chosen
+# working directory. Does not alter the underlying data.
+# saveRDS(list(M0=m0, M1=m1, M2=m2, Null=m_null,
+#              Bootstrap=boot_table), "07_ordinal_models_and_bootstrap.rds")
+# capture.output(sessionInfo(), file="07_ordinal_sessionInfo.txt")
+#
+
+
