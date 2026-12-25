@@ -1,0 +1,292 @@
+# ============================================================================
+# FEMININITY ADJECTIVES — ANALYSIS 4: BINOMIAL GENERALISED ADDITIVE MODELS
+# ============================================================================
+
+
+# 1. PACKAGES / IMPORT --------------------------------------------------------
+# Only if needed: install.packages(c("mgcv", "ggplot2", "scales"))
+
+library(mgcv)                 # Penalised GAMs, predictions and diagnostics.
+library(ggplot2)              # Probability curves, confidence bands and panels.
+
+# Choose the previously supplied tab-separated dataset using the ordinary
+# macOS R file picker. Preserve EXACT field names (especially punctuation).
+df <- read.table(file.choose(),
+                 header = TRUE, sep = "\t",
+                 check.names = FALSE,
+                 fileEncoding = "UTF-8")
+
+nrow(df)                     # EXPECTED: 504.
+names(df)                    # Check the headers before subsetting.
+table(df$lexeme)             # EXPECTED: 120, 138, 125, 121 in lexical order.
+
+# 2. THE ORIGINAL ANALYSIS POPULATION -----------------------------------------
+# Keep single-category ESTEEM annotations, FEMALE referents, Coder 1.
+# This is NOT the 418-observation subset from the trajectory CA.
+
+d <- df[df[["Appraisal simplified Coder 1"]] == "Esteem" &
+        df[["Ref 1+2 Gender"]] == "female", ]
+
+d <- droplevels(d)           # Remove unused levels (does not change observations).
+nrow(d)                     # EXPECTED: 160.
+
+# Publication years are recorded as "y1887" etc. Remove the initial y.
+d$Year <- as.numeric(sub("^y", "", as.character(d[["pub year"]])))
+
+# Ordinal categories are used here only to define three binary outcomes.
+d$Prosody <- factor(d[["Prosody(1–3)2s coder 1"]],
+                    levels = c(1, 2, 3),
+                    labels = c("Negative", "Neutral", "Positive"))
+
+stopifnot(nrow(d) == 160, !anyNA(d$Year), !anyNA(d$Prosody))
+
+table(d$lexeme)              # EXPECTED: feminine 26; girlish 19;
+                             #           ladylike 76; womanly 39.
+table(d$lexeme, d$Prosody)
+# EXPECTED:                Negative Neutral Positive
+# feminine                    10       10        6
+# girlish                     10        4        5
+# ladylike                    20       33       23
+# womanly                      7       10       22
+
+range(d$Year)                # EXPECTED: 1860 to 2008 (entire subset).
+aggregate(Year ~ lexeme, d, range)
+# EXPECTED year ranges: feminine 1863-2008; girlish 1873-2006;
+#                       ladylike 1864-2008; womanly 1860-1993.
+
+# 3. FIRST MODEL: FIT AND INSPECT IT EXPLICITLY -------------------------------
+# Like a normal logistic regression, the dependent variable is 0 or 1.
+# Worked example: NEGATIVE versus NOT NEGATIVE, for FEMININE.
+
+fem <- subset(d, lexeme == "feminine")
+fem$Present <- as.integer(fem$Prosody == "Negative")
+table(fem$Present)           # EXPECTED: 0 = 16, 1 = 10.
+
+# Replace glm(Present ~ Year, family = binomial) with a flexible Year effect.
+g_fem_neg <- gam(Present ~ s(Year, k = 5),
+                 family = binomial(link = "logit"),
+                 method = "REML", data = fem)
+
+summary(g_fem_neg)           # See intercept, smooth edf, approximate p,
+                             # adjusted R-squared, deviance explained.
+summary(g_fem_neg)$s.table   # edf, Ref.df, Chi.sq and approximate p for f(Year).
+g_fem_neg$sp                # Estimated penalty parameter (larger = smoother).
+
+# NB: the smooth-term p-value assesses evidence for ANY Year effect.
+# It is NOT a significance test of nonlinearity versus a straight line.
+# edf near 1 is evidence that the GAM has effectively chosen a linear shape.
+
+plot(g_fem_neg, shade = TRUE, seWithMean = TRUE)
+# This built-in diagnostic plots the centred smooth on the LINK (logit) scale.
+# It is NOT the probability plot in published Figure 4.
+
+# 4. TURN THE FIT INTO THE PROBABILITY CURVE ----------------------------------
+# Make a fine grid across feminine's observed publication years.
+fem_years <- data.frame(Year = seq(min(fem$Year), max(fem$Year),
+                                    length.out = 100))
+
+fem_link <- predict(g_fem_neg, newdata = fem_years,
+                    type = "link", se.fit = TRUE)
+# Prediction is on the LOG-ODDS scale. se.fit is the model's approximate SE.
+
+head(cbind(fem_years, log_odds = fem_link$fit,
+           SE_log_odds = fem_link$se.fit))
+
+# Inverse logit, exactly as with conventional logistic regression.
+fem_probs <- plogis(fem_link$fit)
+
+# Construct pointwise approximate 95% intervals on the LINK scale first,
+# then back-transform BOTH bounds. Do not apply +/- 1.96 SE to probability.
+fem_lower <- plogis(fem_link$fit - 1.96 * fem_link$se.fit)
+fem_upper <- plogis(fem_link$fit + 1.96 * fem_link$se.fit)
+
+head(data.frame(Year = fem_years$Year, p = fem_probs,
+                lower = fem_lower, upper = fem_upper))
+
+stopifnot(all(fem_lower <= fem_probs), all(fem_probs <= fem_upper),
+          all(fem_lower >= 0), all(fem_upper <= 1))
+
+# Draw the example probability curve in base R before plotting all 12 GAMs.
+plot(fem_years$Year, fem_probs, type = "l", ylim = c(0, 1),
+     xlab = "Publication year", ylab = "Probability of Negative",
+     main = "feminine: predicted Negative valence")
+lines(fem_years$Year, fem_lower, lty = 2)
+lines(fem_years$Year, fem_upper, lty = 2)
+# Solid curve = p; dashed curves = lower and upper pointwise 95% limits.
+
+# 5. FIT THE REMAINING MODELS AND KEEP THEIR MODEL OBJECTS --------------------
+# All 12 fits use IDENTICAL specifications, as in the original R history.
+# The explicit example above showed every statistical operation.
+# This short function merely repeats it without transcribing 12 fits by hand.
+
+fit_one_gam <- function(data, category) {
+  data$Present <- as.integer(data$Prosody == category)
+  model <- gam(Present ~ s(Year, k = 5), family = binomial,
+               method = "REML", data = data)
+  years <- data.frame(Year = seq(min(data$Year), max(data$Year),
+                                 length.out = 100))
+  pred <- predict(model, newdata = years,
+                  type = "link", se.fit = TRUE)
+  list(
+    model = model,
+    predictions = data.frame(
+      Year = years$Year,
+      Prosody = category,
+      Probability = plogis(pred$fit),
+      Lower = plogis(pred$fit - 1.96 * pred$se.fit),
+      Upper = plogis(pred$fit + 1.96 * pred$se.fit)
+    )
+  )
+}
+
+# One result per lexeme x valence. Preserve fits to inspect edf and diagnostics.
+gam_models <- list()
+gam_predictions <- list()
+
+for (word in c("feminine", "girlish", "ladylike", "womanly")) {
+  for (val in c("Negative", "Neutral", "Positive")) {
+    key <- paste(word, val, sep = "_")
+    fit <- fit_one_gam(subset(d, lexeme == word), val)
+    gam_models[[key]] <- fit$model
+    fit$predictions$Lexeme <- word
+    gam_predictions[[key]] <- fit$predictions
+  }
+}
+
+length(gam_models)           # EXPECTED: 12 fitted GAMs.
+names(gam_models)            # All lexeme x valence combinations.
+
+# Join the prediction grids for Figure 4 (12 models x 100 years = 1200 rows).
+results <- do.call(rbind, gam_predictions)
+row.names(results) <- NULL
+results$Lexeme <- factor(results$Lexeme,
+                         levels = c("feminine", "girlish", "ladylike", "womanly"))
+results$Prosody <- factor(results$Prosody,
+                          levels = c("Negative", "Neutral", "Positive"))
+
+nrow(results)                # EXPECTED: 1200.
+table(results$Lexeme, results$Prosody)
+                             # EXPECTED: 100 for each of the 12 combinations.
+stopifnot(nrow(results) == 1200, !anyNA(results$Probability),
+          all(results$Lower >= 0), all(results$Upper <= 1))
+
+# 6. FIGURE 4: THE ORIGINAL SMOOTHED PREDICTED PROBABILITY PLOT ---------------
+# These are MODEL predictions, not loess-smoothed observed values.
+# Three colours: Negative, Neutral, Positive; separate panels by lexeme.
+# Confidence ribbons are approximate 95% POINTWISE, not simultaneous, bands.
+
+fig_gam <- ggplot(results, aes(x = Year, y = Probability,
+                               colour = Prosody, fill = Prosody)) +
+  geom_ribbon(aes(ymin = Lower, ymax = Upper),
+              alpha = 0.12, colour = NA) +
+  geom_line(linewidth = 1) +
+  facet_wrap(~Lexeme, ncol = 2) +
+  scale_y_continuous(labels = scales::percent) +
+  coord_cartesian(ylim = c(0, 1)) +
+  labs(title = "Historical change in Esteem prosody",
+       subtitle = "Female referents only - binomial GAM",
+       x = "Publication year", y = "Predicted probability",
+       colour = "Prosody", fill = "Prosody") +
+  theme_minimal()
+
+print(fig_gam)               # CHECK against the published Figure 4.
+
+getwd()                      # This is where your PDF will be saved.
+ggsave("esteem_female_GAM.pdf", fig_gam, width = 12, height = 8)
+# The file is the original model-based plot. Nothing is re-smoothed by ggplot.
+
+# 7. WHAT TO READ IN THE GAM OUTPUT -------------------------------------------
+# Retrieve one fitted model and its summary, e.g. womanly Positive.
+
+summary(gam_models[["womanly_Positive"]])
+summary(gam_models[["womanly_Positive"]])$s.table
+
+# Compare the effective degrees of freedom of all 12 smooths.
+# This is an explanatory/checkpoint table, not a new statistical analysis.
+gam_summary <- data.frame(
+  Model = names(gam_models),
+  N = vapply(gam_models, function(m) length(m$y), numeric(1)),
+  Events = vapply(gam_models, function(m) sum(m$y), numeric(1)),
+  edf = vapply(gam_models,
+               function(m) unname(summary(m)$s.table[1, "edf"]), numeric(1)),
+  Smooth_p = vapply(gam_models,
+                    function(m) unname(summary(m)$s.table[1, "p-value"]),
+                    numeric(1)),
+  Deviance_explained = vapply(gam_models,
+                              function(m) unname(summary(m)$dev.expl),
+                              numeric(1))
+)
+
+print(gam_summary, row.names = FALSE, digits = 4)
+# edf ~ 1 means the penalised curve is almost straight; edf > 1 indicates bend.
+# Smooth_p tests an overall Year association, NOT whether its bend is real.
+# Deviance explained is a model fit summary, not predictive validation.
+# The manuscript does not report individual GAM statistics; inspect, do not
+# treat these as expected numerical checkpoints against a published table.
+
+# 8. DIAGNOSTICS (DO NOT CHANGE THE ORIGINAL MODEL) ---------------------------
+# gam.check prints residual diagnostics and a basis-dimension k-index test.
+# The default diagnostic plots are for the binary model; residuals may be
+# difficult to interpret at small sample sizes. Examine them cautiously.
+
+mgcv::gam.check(gam_models[["feminine_Negative"]])
+mgcv::gam.check(gam_models[["womanly_Positive"]])
+mgcv::gam.check(gam_models[["girlish_Positive"]])
+# In the k check, a small p can suggest k=5 is too restrictive, but the result
+# is simulation-based and unstable in small samples. It is a CHECK, not a
+# reason to silently alter the original k=5 specification.
+
+range(fitted(gam_models[["girlish_Positive"]]))
+# Probabilities near 0 or 1 may signal instability / near-separation.
+# Particularly important because girlish has only 19 observations.
+
+# The 12 fits are independent: at a given lexeme and year, their predicted
+# probabilities are not mathematically constrained to total 100%.
+prob_sums <- aggregate(Probability ~ Lexeme + Year,
+                       data = results, FUN = sum)
+range(prob_sums$Probability)  # Not necessarily 1: expected for separate GAMs.
+
+# 9. AD HOC MONOTONIC ASSOCIATION TESTS REPORTED WITH FIGURE 4 ---------------
+# These are NOT GAM tests. They check monotonic rank association between
+# publication year and the ordered valence 1, 2, 3, using the same 160 cases.
+
+d$ProsodyNum <- as.numeric(
+  as.character(d[["Prosody(1–3)2s coder 1"]])
+)
+stopifnot(!anyNA(d$ProsodyNum), all(d$ProsodyNum %in% 1:3))
+
+w <- subset(d, lexeme == "womanly")
+cor.test(w$Year, w$ProsodyNum, method = "spearman", exact = FALSE)
+# EXPECTED: n=39; rho approx. -0.421; p approx. 0.0076.
+
+cor.test(w$Year, w$ProsodyNum, method = "kendall", exact = FALSE)
+# EXPECTED: n=39; tau approx. -0.334; p approx. 0.0094.
+
+# Run both tests separately on all four lexemes.
+by(d, d$lexeme, function(x)
+  cor.test(x$Year, x$ProsodyNum, method = "spearman", exact = FALSE))
+by(d, d$lexeme, function(x)
+  cor.test(x$Year, x$ProsodyNum, method = "kendall", exact = FALSE))
+
+# EXPECTED rank correlations (rho, tau):
+# feminine  -0.083, -0.056  (not significant)
+# girlish   -0.312, -0.219  (not significant)
+# ladylike  -0.083, -0.066  (not significant)
+# womanly   -0.421, -0.334  (both p < .01)
+
+# 10. OPTIONAL ORIGINAL EXPLORATORY LINEAR-VERSUS-SMOOTH CHECK ---------------
+# Logistic GAMs can collapse towards linear fits. The original R history
+# compared Year and s(Year, k=5) for girlish and ladylike using ML.
+# This comparison was NOT used to replace the REML curves of Figure 4.
+
+g <- subset(d, lexeme == "girlish")
+g$Present <- as.integer(g$Prosody == "Positive")
+
+g_linear <- gam(Present ~ Year, family = binomial,
+                method = "ML", data = g)
+g_smooth <- gam(Present ~ s(Year, k = 5), family = binomial,
+                method = "ML", data = g)
+AIC(g_linear, g_smooth)
+
+summary(g_smooth)$s.table
+
