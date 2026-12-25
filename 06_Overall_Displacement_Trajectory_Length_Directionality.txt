@@ -1,0 +1,211 @@
+# ============================================================================
+# FEMININITY ADJECTIVES — ANALYSIS 6: DISPLACEMENT AND DIRECTIONALITY (TABLE 5)
+# ============================================================================
+
+
+# 1. IMPORT THE ORIGINAL DATA -------------------------------------------------
+
+library(FactoMineR)  # Provides CA().
+
+df <- read.table(file.choose(),
+                 header = TRUE, sep = "\t",
+                 check.names = FALSE,
+                 fileEncoding = "UTF-8")
+# Select Feminine_adjectives_Appraisal.txt in the file chooser.
+# check.names = FALSE preserves spaces and punctuation in column names.
+
+nrow(df)            # Expected: 504 observations.
+table(df$lexeme)    # Expected: feminine 120; girlish 138; ladylike 125; womanly 121.
+
+# 2. RECREATE THE EXACT FIGURE 3 CA SPACE -------------------------------------
+# Use ONLY the single Appraisal categories Affect, Esteem and Reaction.
+# The CA treats valence as NOMINAL. We keep all nine category combinations.
+
+d <- df[df[["Appraisal simplified Coder 1"]] %in%
+          c("Esteem", "Reaction", "Affect"), ]
+
+nrow(d)           # Expected: 418.
+
+d$Lexeme <- as.character(d$lexeme)
+
+d$DecadeNum <- as.numeric(sub("^y", "", as.character(d$decade)))
+# Convert decade labels such as 'y1860' to numbers for chronological sorting.
+
+d$ProsodyNum <- as.numeric(as.character(d[["Prosody(1–3)2s coder 1"]]))
+# Original valence coding: 1 = negative, 2 = neutral, 3 = positive.
+
+stopifnot(nrow(d) == 418, !anyNA(d$DecadeNum),
+          !anyNA(d$ProsodyNum), all(d$ProsodyNum %in% 1:3))
+
+d$Joint <- paste(d[["Appraisal simplified Coder 1"]],
+                 c("Negative", "Neutral", "Positive")[d$ProsodyNum],
+                 sep = " / ")
+# The nine combinations form the columns of the CA frequency table.
+
+d$Row <- paste(d$Lexeme, d$DecadeNum, sep = "|")
+# Each observed lexeme/decade combination is a row of the CA table.
+
+tab <- table(d$Row, d$Joint)
+
+dim(tab)         # Expected: 47 x 9.
+sum(tab)         # Expected: 418.
+
+ca <- CA(tab, graph = FALSE)
+# One shared CA, NOT one CA for each lexeme; use Dimensions 1 and 2.
+
+ca$eig[1:2, 1]  # Expected: approximately 0.354387 and 0.253832.
+
+cent <- data.frame(Row = rownames(ca$row$coord),
+                   X = ca$row$coord[, 1],
+                   Y = ca$row$coord[, 2])
+# These are the row PRINCIPAL coordinates used for the trajectories.
+
+info <- unique(d[, c("Row", "Lexeme", "DecadeNum")])
+
+cent <- merge(cent, info, by = "Row")
+
+cent <- cent[order(cent$Lexeme, cent$DecadeNum), ]
+# Sorting is essential: each step must join adjacent OBSERVED decades.
+
+# 3. CHECK THE COORDINATES AND THE HISTORICAL COVERAGE ------------------------
+
+nrow(cent)        # Expected: 47 centroids.
+table(cent$Lexeme)
+# Expected: feminine 12; girlish 12; ladylike 11; womanly 12.
+
+head(cent)        # Inspect the rows and their X / Y coordinates.
+
+aggregate(DecadeNum ~ Lexeme, data = cent, FUN = min)
+# Expected: first observed decade = 1860 for all four lexemes.
+
+aggregate(DecadeNum ~ Lexeme, data = cent, FUN = max)
+# Expected: last observed decade = 2000 for all four lexemes.
+
+# 4. WORKED EXAMPLE: FEMININE -------------------------------------------------
+# A trajectory is a series of points (X, Y) in the shared CA plane.
+# Step length = Euclidean distance between two consecutive observed decades.
+# Total trajectory length = SUM of all step lengths.
+# Overall displacement = DIRECT distance from the FIRST to LAST centroid.
+# Directionality ratio = overall displacement / total trajectory length.
+# We work with unrounded coordinates and round ONLY for display.
+
+fem <- cent[cent$Lexeme == "feminine", ]
+
+fem <- fem[order(fem$DecadeNum), ]
+
+fem$DecadeNum     # Check chronological order; expected: 12 observed decades.
+
+fem_steps <- sqrt(diff(fem$X)^2 + diff(fem$Y)^2)
+# diff() subtracts each coordinate from the next coordinate.
+# The Pythagorean formula gives the distance for each adjacent pair.
+
+length(fem_steps) # Expected: 11 steps between 12 decade centroids.
+
+fem_steps[1]     # Expected: 0.773857 (distance from 1860 to 1870).
+
+fem_total <- sum(fem_steps)
+# Total length adds the distances travelled, including changes in direction.
+
+fem_total         # Expected: about 4.713439.
+
+fem_net <- sqrt((tail(fem$X, 1) - fem$X[1])^2 +
+                (tail(fem$Y, 1) - fem$Y[1])^2)
+# Direct Euclidean distance between the 1860 and 2000 centroids.
+
+fem_net           # Expected: about 0.403216.
+
+fem_ratio <- fem_net / fem_total
+# A ratio near 0 indicates considerable movement but little net displacement;
+# a ratio near 1 indicates an approximately straight trajectory.
+
+fem_ratio         # Expected: about 0.085546.
+
+round(c(OverallDisplacement = fem_net,
+        TotalTrajectoryLength = fem_total,
+        Directionality = fem_ratio), 3)
+# Expected: 0.403, 4.713, 0.086 — the published 'feminine' row.
+
+# 5. REPEAT THE SAME ORIGINAL CALCULATION FOR ALL FOUR LEXEMES -----------------
+# After the worked example, lapply() simply repeats those operations.
+# The resulting figures are stored UNROUNDED; rounding is for presentation.
+
+trajectory_stats <- do.call(rbind, lapply(
+  split(cent, cent$Lexeme),
+  function(x) {
+
+    x <- x[order(x$DecadeNum), ]
+
+    steps <- sqrt(diff(x$X)^2 + diff(x$Y)^2)
+
+    total <- sum(steps)
+
+    net <- sqrt((tail(x$X, 1) - x$X[1])^2 +
+                (tail(x$Y, 1) - x$Y[1])^2)
+
+    data.frame(Lexeme = x$Lexeme[1],
+               ObservedDecades = nrow(x),
+               Steps = length(steps),
+               OverallDisplacement = net,
+               TotalTrajectoryLength = total,
+               Directionality = net / total)
+  }
+))
+
+rownames(trajectory_stats) <- NULL
+
+trajectory_stats
+# Inspect the unrounded calculations before making the manuscript table.
+
+# 6. REPRODUCE TABLE 5 --------------------------------------------------------
+
+Table5 <- data.frame(
+  Lexeme = trajectory_stats$Lexeme,
+  OverallDisplacement = round(trajectory_stats$OverallDisplacement, 3),
+  TotalTrajectoryLength = round(trajectory_stats$TotalTrajectoryLength, 3),
+  Directionality = round(trajectory_stats$Directionality, 3)
+)
+
+print(Table5, row.names = FALSE)
+# EXPECTED PUBLISHED TABLE 5:
+#   Lexeme    OverallDisplacement  TotalTrajectoryLength  Directionality
+#   feminine          0.403                 4.713             0.086
+#   girlish           0.356                 6.222             0.057
+#   ladylike          0.852                 6.129             0.139
+#   womanly           2.462                 9.165             0.269
+
+# Extra numerical checkpoints (rounded to six decimal places):
+round(trajectory_stats[, c("OverallDisplacement",
+                           "TotalTrajectoryLength", "Directionality")], 6)
+# feminine: 0.403216  4.713439  0.085546
+# girlish:  0.356033  6.222340  0.057219
+# ladylike: 0.852447  6.129232  0.139079
+# womanly:  2.462441  9.164558  0.268692
+
+# 7. CONSISTENCY CHECKS AND INTERPRETIVE LIMITS -------------------------------
+
+sum(trajectory_stats$Steps)  # Expected: 43 steps (11 + 11 + 10 + 11).
+
+stopifnot(sum(trajectory_stats$ObservedDecades) == 47,
+          sum(trajectory_stats$Steps) == 43,
+          all(trajectory_stats$TotalTrajectoryLength >=
+              trajectory_stats$OverallDisplacement),
+          all(trajectory_stats$Directionality >= 0 &
+              trajectory_stats$Directionality <= 1))
+# Triangle inequality: a direct displacement cannot exceed path length.
+
+# If Analysis 5's 'disp' object is still present, compare its total movement
+# with our summed path lengths. This is optional and safe in a fresh session.
+if (exists("disp") && "Movement" %in% names(disp)) {
+  sum(disp$Movement, na.rm = TRUE)  # Expected: same total across all paths.
+  sum(trajectory_stats$TotalTrajectoryLength)
+  stopifnot(isTRUE(all.equal(sum(disp$Movement, na.rm = TRUE),
+                              sum(trajectory_stats$TotalTrajectoryLength))))
+}
+
+# IMPORTANT: distances are computed in CA Dimensions 1 and 2 only, with no
+# weighting by the number of observations or by elapsed calendar years.
+# Consecutive OBSERVED decades are joined even where intermediate decades
+# are absent. Therefore trajectory length is NOT movement per year.
+# This is exploratory geometry, not an inferential test of semantic change.
+# The corrected dispersion averages in Analysis 5 do NOT affect Table 5.
+
