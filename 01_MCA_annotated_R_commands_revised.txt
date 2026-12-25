@@ -1,0 +1,156 @@
+Diachronic appraisal of femininity — ANALYSIS 1: MULTIPLE CORRESPONDENCE ANALYSIS
+=============================================================================
+
+
+# 1. DATA IMPORT AND INSPECTION -----------------------------
+
+# Install only if needed (run once on a given R installation):
+# install.packages(c("FactoMineR", "explor", "ca"))
+
+library(FactoMineR)
+library(explor)
+library(ca)
+
+# Select the supplied tab-separated Feminine_adjectives_Appraisal.txt.
+# check.names = FALSE preserves the Excel-derived variable names verbatim.
+df <- read.table(file.choose(),
+                 header = TRUE, sep = "\t",
+                 check.names = FALSE,
+                 fileEncoding = "UTF-8")
+
+nrow(df)                     # Expected: 504
+names(df)                    # Inspect the original column names.
+table(df$Cx)                 # Six formal construction categories initially.
+table(df$Lex_Cx)             # Includes a few rare/undefined constructions.
+table(df[["Appraisal simplified Coder 1"]])
+
+
+# 2. RECONSTRUCT THE ORIGINAL MCA INPUT ------------------------------------
+
+# The recorded final MCA has 496 observations, four variables, and 31 categories.
+# From the 504-row source, the following selection matches the original margins:
+#   - retain the four common grammatical construction types;
+#   - exclude two rows whose lexeme-construction code is XXXXXX;
+#   - exclude the single Valuation annotation.
+# This selection is inferred from exact matches to the history, not explicitly
+# documented in the original console commands.
+
+valid_cx <- c("ATT_ADJ + NP", "DET + ATT_ADJ + NP",
+              "POSS + ATT_ADJ + NP", "SUBJ + COP + PRED_ADJ")
+
+keep <- df$Cx %in% valid_cx &
+        df$Lex_Cx != "XXXXXX" &
+        df[["Appraisal simplified Coder 1"]] != "Valuation"
+
+# Inspect all eight exclusions instead of silently removing them.
+df[!keep, c("  0_fem_", "Lex_Cx", "Appraisal simplified Coder 1")]
+
+sum(keep)                    # Expected: 496 retained; 8 excluded.
+
+m <- df[keep, ]
+
+# Match the display notation used in the original four-column MCA input.
+# This changes labels, not the underlying construction categories.
+lex_cx <- as.character(m$Lex_Cx)
+lex_cx <- sub("_att", "_Attrib.", lex_cx, fixed = TRUE)
+lex_cx <- sub("_pred", "_Pred.", lex_cx, fixed = TRUE)
+
+# The original eight-category Appraisal margin combines the one instance of
+# Sanction+Reaction with Sanction (9 total). This recoding is reconstructed
+# from the original margins and category list.
+appraisal <- as.character(m[["Appraisal simplified Coder 1"]])
+appraisal[appraisal == "Sanction+Reaction"] <- "Sanction"
+
+# The original valence category labels are Negative / Neutral / Positive.
+prosody <- as.character(m[["Prosody(1–3)2s coder 1"]])
+valence <- c("Negative", "Neutral", "Positive")[match(prosody, c("1", "2", "3"))]
+
+# Construct exactly the four categorical variables used by the final MCA.
+mca_data <- data.frame(
+  Lexeme.and.Construction = factor(lex_cx),
+  Appraisal = factor(appraisal),
+  Referent.Gender = factor(m[["Ref 1+2 Gender"]]),
+  Evaluative.Valence = factor(valence)
+)
+
+stopifnot(nrow(mca_data) == 496, !anyNA(mca_data))
+
+# Original console-history checkpoints:
+table(mca_data$Appraisal)
+# Affect 46; Esteem 205; Esteem+Affect 12; Esteem+Reaction 19;
+# Non-Evaluative 34; Reaction 161; Reaction+Affect 10; Sanction 9.
+
+table(mca_data$Referent.Gender)
+# female 360; inanimate 52; male 74; unknown 10.
+
+table(mca_data$Evaluative.Valence)
+# Negative 98; Neutral 174; Positive 224.
+
+table(mca_data$Lexeme.and.Construction)
+# Expected: 16 construction categories. Largest: SUBJ + COP + ladylike_Pred. (56).
+
+ncol(mca_data)               # Expected: 4 active variables.
+sum(sapply(mca_data, nlevels))  # Expected: 31 categories.
+
+# Optional: preserve this exact four-column input separately for audit/reuse.
+# write.table(mca_data, "01_MCA_input_496.txt", sep = "\t",
+#             row.names = FALSE, quote = FALSE, fileEncoding = "UTF-8")
+
+
+# 3. RECOVER THE ORIGINAL FACTOMINER MCA AND BIPLOT------------------------------------------------
+
+# RECORDED: the original history repeatedly fits a FactoMineR MCA and
+# opens an interactive biplot with explor(). Use the four-column input
+# prepared above in place of the previously selected four-column text file.
+MCAFac <- FactoMineR::MCA(mca_data, graph = FALSE)
+
+# Inspect the FactoMineR results and the categories' point coordinates.
+MCAFac$eig                      # UNADJUSTED inertia; not the manuscript's 30.9%.
+MCAFac$var$coord[, 1:2]         # First two category coordinates.
+MCAFac$var$contrib[, 1:2]       # Contributions to the dimensions (%).
+MCAFac$ind$coord[, 1:2]         # Coordinates of the 496 observations.
+
+# RECORDED: the original interactive display command. This launches a
+# local interactive explorer; it is not a saved plot command.
+explor(MCAFac)
+
+# RECONSTRUCTION: standard FactoMineR category biplot (this exact command
+# was not recorded at this stage of the history).
+plot(MCAFac, choix = "var")
+
+# Optional: inspect the separate observation cloud.
+plot(MCAFac, choix = "ind")
+
+# Optional editable vector graphic from the standard FactoMineR plotting
+# routine; this is not the final multi-component figure assembled in Illustrator.
+pdf("01_MCA_FactoMineR_categories.pdf", width = 11, height = 8)
+plot(MCAFac, choix = "var")
+dev.off()
+
+
+4. RECOVER THE GREENACRE-ADJUSTED INERTIA REPORTED IN FIGURE 1
+--------------------------------------------------------------
+
+# RECORDED: a separate CA-package analysis supplies the adjusted inertia.
+# Important: do not substitute the unadjusted FactoMineR$eig percentages.
+MCA_ADj <- ca::mjca(mca_data, lambda = "adjusted")
+
+summary(MCA_ADj)
+
+# CHECKPOINT: recorded adjusted MCA values:
+# Dimension 1: eigenvalue 0.072370; 30.9% of adjusted inertia.
+# Dimension 2: eigenvalue 0.046983; 20.1% of adjusted inertia.
+# Cumulative for dimensions 1–2: 51.0%.
+# Dimension 3: eigenvalue 0.018922; 8.1% (cumulative 59.1%).
+# Total adjusted inertia: 0.234002.
+
+# RECORDED: a basic plot of the separate adjusted ca::mjca object.
+# This is NOT identified as the source of the published FactoMineR biplot.
+plot(MCA_ADj, labels = c(0, 2), col = c("white", "black"))
+
+# Adjusted-analysis category contributions (CTR) recorded in the history:
+# Dim 1: Non-Evaluative about 22.9%; inanimate referents about 14.6%.
+# Dim 2: Esteem about 22.2%; predicative ladylike about 16.6%.
+# ca::mjca summary prints these as integers per thousand (229, 146, 222, 166).
+
+
